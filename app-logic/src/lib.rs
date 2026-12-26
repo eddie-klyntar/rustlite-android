@@ -303,6 +303,15 @@ pub struct ThemeChoiceVm {
     pub accent_color: u32,
     pub surface_color: u32,
     pub selected: bool,
+    pub is_classic_frost: bool,
+    pub is_smoked_glass: bool,
+    pub is_aurora_glass: bool,
+    pub is_crystal_glass: bool,
+    pub is_layered_liquid: bool,
+    pub is_bento_minimal: bool,
+    pub is_neo_brutalist: bool,
+    pub is_tactile_soft_3d: bool,
+    pub is_editorial_minimal: bool,
 }
 
 #[derive(uniffi::Record, Clone, Debug)]
@@ -332,6 +341,15 @@ fn settings_vm() -> SettingsVm {
             accent_color: p.accent,
             surface_color: p.surface,
             selected: selected == id,
+            is_classic_frost: id == 0,
+            is_smoked_glass: id == 1,
+            is_aurora_glass: id == 2,
+            is_crystal_glass: id == 3,
+            is_layered_liquid: id == 4,
+            is_bento_minimal: id == 5,
+            is_neo_brutalist: id == 6,
+            is_tactile_soft_3d: id == 7,
+            is_editorial_minimal: id == 8,
         }
     }).collect();
 
