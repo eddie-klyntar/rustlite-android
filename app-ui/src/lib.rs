@@ -18,26 +18,26 @@ pub fn app() -> App {
 
 #[rn::screen(logic = Home)]
 pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
-    ui.background_color(rgb(vm.page_color));
+    ui.background_color(theme::PAGE);
     ui.on_appear(ui.send(HomeEvent::Refresh));
     list(&vm.modules, |item| {
         pressable(
             vstack![
                 hstack![
-                    text(&item.symbol).font(theme::ICON).color(rgb(item.accent_color))
+                    text(&item.symbol).font(theme::ICON).color(theme::MODULE_ACCENT)
                         .padding(9.0)
-                        .background(rgb(vm.surface_alt_color))
+                        .background(theme::SURFACE_ALT)
                         .corner_radius(10.0),
-                    text("↗").font(theme::SMALL_LABEL).color(rgb(vm.muted_color)).flex(1.0),
+                    text("↗").font(theme::SMALL_LABEL).color(theme::MUTED).flex(1.0),
                 ].align(Align::Center),
-                text(&item.name).font(theme::CARD_TITLE).color(rgb(vm.text_color)),
-                text(&item.description).font(theme::CAPTION).color(rgb(vm.muted_color)),
+                text(&item.name).font(theme::CARD_TITLE).color(theme::TEXT),
+                text(&item.description).font(theme::CAPTION).color(theme::MUTED),
             ]
             .gap(10.0)
             .padding(14.0)
-            .background(rgb(vm.surface_color))
+            .background(theme::SURFACE)
             .corner_radius(vm.radius)
-            .border(vm.border_width, rgb(vm.border_color))
+            .border(vm.border_width, theme::BORDER)
         )
         .on_press(ui.push_with(module_detail, &item.id))
     })
@@ -49,80 +49,80 @@ pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
         vstack![
             hstack![
                 vstack![
-                    text("RUSTLITE / 02").font(theme::EYEBROW).color(rgb(vm.accent_color)),
-                    text("Make room\nfor more.").font(theme::DISPLAY).color(rgb(vm.text_color)),
+                    text("RUSTLITE / 02").font(theme::EYEBROW).color(theme::ACCENT),
+                    text("Make room\nfor more.").font(theme::DISPLAY).color(theme::TEXT),
                 ].gap(5.0).flex(1.0),
                 pressable(
-                    text("SETTINGS").font(theme::SMALL_LABEL).color(rgb(vm.accent_color))
+                    text("SETTINGS").font(theme::SMALL_LABEL).color(theme::ACCENT)
                         .padding(12.0)
-                        .background(rgb(vm.surface_alt_color))
+                        .background(theme::SURFACE_ALT)
                         .corner_radius(12.0)
                 ).on_press(ui.push(settings)),
             ].align(Align::Center),
             text("A lighter software suite, designed to respect the hardware you already own.")
-                .font(theme::BODY).color(rgb(vm.muted_color)),
+                .font(theme::BODY).color(theme::MUTED),
             vstack![
-                text("BUILT FOR THE LONG RUN").font(theme::EYEBROW).color(rgb(0xE4D7FF)),
-                text("Less overhead.\nMore possibility.").font(theme::HERO).color(rgb(0xFFFFFF)),
+                text("BUILT FOR THE LONG RUN").font(theme::EYEBROW).color(theme::HERO_LABEL),
+                text("Less overhead.\nMore possibility.").font(theme::HERO).color(theme::HERO_TEXT),
                 text("RUST CORE  ·  NATIVE ANDROID  ·  OFFLINE FIRST")
-                    .font(theme::TINY).color(rgb(0xD7CBEA)),
+                    .font(theme::TINY).color(theme::HERO_MUTED),
             ]
             .gap(8.0)
             .padding(18.0)
-            .gradient(rgb(vm.hero_start_color), rgb(vm.hero_end_color))
+            .gradient(theme::HERO_START, theme::HERO_END)
             .corner_radius(vm.radius)
-            .border(vm.border_width, rgb(vm.border_color)),
+            .border(vm.border_width, theme::BORDER),
             hstack![
-                text("THE COLLECTION").font(theme::EYEBROW).color(rgb(vm.muted_color)).flex(1.0),
-                text("06 MODULES").font(theme::EYEBROW).color(rgb(vm.accent_color)),
+                text("THE COLLECTION").font(theme::EYEBROW).color(theme::MUTED).flex(1.0),
+                text("06 MODULES").font(theme::EYEBROW).color(theme::ACCENT),
             ].padding_v(4.0),
         ]
         .gap(16.0)
         .padding_h(18.0)
         .padding_v(20.0)
-        .background(rgb(vm.page_color))
+        .background(theme::PAGE)
     )
     .footer(
         vstack![
-            text("REMOVE WASTE, NOT FEATURES.").font(theme::EYEBROW).color(rgb(vm.accent_color)),
+            text("REMOVE WASTE, NOT FEATURES.").font(theme::EYEBROW).color(theme::ACCENT),
             text("Built with Rust. Integrated with Android. Tuned for more than one generation of hardware.")
-                .font(theme::CAPTION).color(rgb(vm.muted_color)),
+                .font(theme::CAPTION).color(theme::MUTED),
             hstack![
-                text("CURRENT STYLE").font(theme::TINY).color(rgb(vm.muted_color)),
-                text(&vm.style_name).font(theme::TINY).color(rgb(vm.accent_color)),
+                text("SAVED PRESET").font(theme::TINY).color(theme::MUTED),
+                text(&vm.style_name).font(theme::TINY).color(theme::ACCENT),
             ].gap(6.0),
         ]
         .gap(7.0)
         .padding(18.0)
-        .background(rgb(vm.page_color))
+        .background(theme::PAGE)
     )
-    .background(rgb(vm.page_color))
+    .background(theme::PAGE)
 }
 
 #[rn::screen(logic = Apps)]
 pub fn apps(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
-    ui.background_color(rgb(vm.page_color));
+    ui.background_color(theme::PAGE);
     ui.on_appear(ui.send(AppsEvent::Refresh));
     list(&vm.modules, |item| {
         pressable(
             hstack![
-                text(&item.symbol).font(theme::ICON).color(rgb(item.accent_color))
+                text(&item.symbol).font(theme::ICON).color(theme::MODULE_ACCENT)
                     .width(44.0).height(44.0)
-                    .background(rgb(vm.surface_alt_color))
+                    .background(theme::SURFACE_ALT)
                     .corner_radius(12.0)
                     .align(Align::Center),
                 vstack![
-                    text(&item.name).font(theme::CARD_TITLE).color(rgb(vm.text_color)),
-                    text(&item.description).font(theme::CAPTION).color(rgb(vm.muted_color)),
+                    text(&item.name).font(theme::CARD_TITLE).color(theme::TEXT),
+                    text(&item.description).font(theme::CAPTION).color(theme::MUTED),
                 ].gap(4.0).flex(1.0),
-                text("›").font(theme::HEADLINE).color(rgb(vm.accent_color)),
+                text("›").font(theme::HEADLINE).color(theme::ACCENT),
             ]
             .gap(12.0)
             .align(Align::Center)
             .padding(14.0)
-            .background(rgb(vm.surface_color))
+            .background(theme::SURFACE)
             .corner_radius(vm.radius)
-            .border(vm.border_width, rgb(vm.border_color))
+            .border(vm.border_width, theme::BORDER)
         )
         .on_press(ui.push_with(module_detail, &item.id))
     })
@@ -130,91 +130,141 @@ pub fn apps(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
     .separator(vstack![].height(10.0))
     .header(
         vstack![
-            text("THE SUITE").font(theme::EYEBROW).color(rgb(vm.accent_color)),
-            text("One home. Six focused tools.").font(theme::DISPLAY).color(rgb(vm.text_color)),
+            text("THE SUITE").font(theme::EYEBROW).color(theme::ACCENT),
+            text("One home. Six focused tools.").font(theme::DISPLAY).color(theme::TEXT),
             text("Each module will be developed around a real use case, not bundled just to inflate the feature list.")
-                .font(theme::BODY).color(rgb(vm.muted_color)),
-        ].gap(10.0).padding(20.0).background(rgb(vm.page_color))
+                .font(theme::BODY).color(theme::MUTED),
+        ].gap(10.0).padding(20.0).background(theme::PAGE)
     )
-    .background(rgb(vm.page_color))
+    .background(theme::PAGE)
 }
 
 #[rn::screen(logic = ModuleDetail)]
 pub fn module_detail(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
-    ui.background_color(rgb(vm.page_color));
+    ui.background_color(theme::PAGE);
     ui.title(&vm.name);
     scroll(
         vstack![
-            text(&vm.category).font(theme::EYEBROW).color(rgb(vm.accent_color)),
-            text(&vm.name).font(theme::DISPLAY).color(rgb(vm.text_color)),
-            text(&vm.description).font(theme::BODY).color(rgb(vm.muted_color)),
-            text(&vm.status).font(theme::TINY).color(rgb(vm.accent_color))
+            text(&vm.category).font(theme::EYEBROW).color(theme::ACCENT),
+            text(&vm.name).font(theme::DISPLAY).color(theme::TEXT),
+            text(&vm.description).font(theme::BODY).color(theme::MUTED),
+            text(&vm.status).font(theme::TINY).color(theme::ACCENT)
                 .padding(10.0)
-                .background(rgb(vm.surface_alt_color))
+                .background(theme::SURFACE_ALT)
                 .corner_radius(8.0),
-            text("PLANNED CAPABILITIES").font(theme::EYEBROW).color(rgb(vm.muted_color)),
+            text("PLANNED CAPABILITIES").font(theme::EYEBROW).color(theme::MUTED),
             each(&vm.features, |feature| {
                 hstack![
-                    text("•").font(theme::HEADLINE).color(rgb(vm.accent_color)),
+                    text("•").font(theme::HEADLINE).color(theme::ACCENT),
                     vstack![
-                        text(&feature.title).font(theme::CARD_TITLE).color(rgb(vm.text_color)),
-                        text(&feature.detail).font(theme::CAPTION).color(rgb(vm.muted_color)),
+                        text(&feature.title).font(theme::CARD_TITLE).color(theme::TEXT),
+                        text(&feature.detail).font(theme::CAPTION).color(theme::MUTED),
                     ].gap(4.0).flex(1.0),
                 ]
                 .gap(12.0)
                 .padding(14.0)
-                .background(rgb(vm.surface_color))
+                .background(theme::SURFACE)
                 .corner_radius(vm.radius)
-                .border(vm.border_width, rgb(vm.border_color))
+                .border(vm.border_width, theme::BORDER)
             }),
             vstack![
-                text("THIS MODULE IS NOT IMPLEMENTED YET").font(theme::SMALL_LABEL).color(rgb(vm.text_color)),
+                text("THIS MODULE IS NOT IMPLEMENTED YET").font(theme::SMALL_LABEL).color(theme::TEXT),
                 text("The navigation is live; the actual file, editor, media or utility engine will arrive in its own development milestone.")
-                    .font(theme::CAPTION).color(rgb(vm.muted_color)),
+                    .font(theme::CAPTION).color(theme::MUTED),
             ]
             .gap(8.0)
             .padding(16.0)
-            .background(rgb(vm.surface_color))
+            .background(theme::SURFACE)
             .corner_radius(vm.radius)
-            .border(vm.border_width, rgb(vm.border_color)),
+            .border(vm.border_width, theme::BORDER),
             button("Back to the suite").on_press(ui.pop()),
         ]
         .gap(16.0)
         .padding(20.0)
-        .background(rgb(vm.page_color))
+        .background(theme::PAGE)
     )
     .flex(1.0)
 }
 
 #[rn::screen(logic = Settings)]
 pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
-    ui.background_color(rgb(vm.page_color));
+    ui.background_color(theme::PAGE);
     list(&vm.styles, |style| {
         pressable(
             vstack![
                 hstack![
                     vstack![
-                        text(&style.group).font(theme::TINY).color(rgb(style.accent_color)),
-                        text(&style.name).font(theme::CARD_TITLE).color(rgb(vm.text_color)),
+                        text(&style.group).font(theme::TINY).color(theme::ACCENT),
+                        text(&style.name).font(theme::CARD_TITLE).color(theme::TEXT),
                     ].gap(4.0).flex(1.0),
                     if style.selected {
-                        text("ACTIVE").font(theme::TINY).color(rgb(style.accent_color))
+                        text("ACTIVE").font(theme::TINY).color(theme::ACCENT)
                     } else {
-                        text("APPLY").font(theme::TINY).color(rgb(vm.muted_color))
+                        text("APPLY").font(theme::TINY).color(theme::MUTED)
                     },
                 ].align(Align::Center),
-                text(&style.description).font(theme::CAPTION).color(rgb(vm.muted_color)),
-                hstack![
-                    vstack![].width(34.0).height(8.0).background(rgb(style.accent_color)).corner_radius(4.0),
-                    vstack![].width(34.0).height(8.0).background(rgb(style.surface_color)).corner_radius(4.0),
-                    vstack![].width(34.0).height(8.0).background(rgb(vm.page_color)).corner_radius(4.0),
-                ].gap(7.0),
+                text(&style.description).font(theme::CAPTION).color(theme::MUTED),
+                if style.is_classic_frost {
+                    hstack![
+                        vstack![].width(34.0).height(8.0).background(theme::PREVIEW_FROST).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::SURFACE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::PAGE).corner_radius(4.0),
+                    ].gap(7.0)
+                } else if style.is_smoked_glass {
+                    hstack![
+                        vstack![].width(34.0).height(8.0).background(theme::PREVIEW_SMOKED).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::SURFACE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::PAGE).corner_radius(4.0),
+                    ].gap(7.0)
+                } else if style.is_aurora_glass {
+                    hstack![
+                        vstack![].width(34.0).height(8.0).background(theme::PREVIEW_AURORA).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::SURFACE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::PAGE).corner_radius(4.0),
+                    ].gap(7.0)
+                } else if style.is_crystal_glass {
+                    hstack![
+                        vstack![].width(34.0).height(8.0).background(theme::PREVIEW_CRYSTAL).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::SURFACE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::PAGE).corner_radius(4.0),
+                    ].gap(7.0)
+                } else if style.is_layered_liquid {
+                    hstack![
+                        vstack![].width(34.0).height(8.0).background(theme::PREVIEW_LIQUID).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::SURFACE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::PAGE).corner_radius(4.0),
+                    ].gap(7.0)
+                } else if style.is_bento_minimal {
+                    hstack![
+                        vstack![].width(34.0).height(8.0).background(theme::PREVIEW_BENTO).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::SURFACE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::PAGE).corner_radius(4.0),
+                    ].gap(7.0)
+                } else if style.is_neo_brutalist {
+                    hstack![
+                        vstack![].width(34.0).height(8.0).background(theme::PREVIEW_BRUTAL).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::SURFACE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::PAGE).corner_radius(4.0),
+                    ].gap(7.0)
+                } else if style.is_tactile_soft_3d {
+                    hstack![
+                        vstack![].width(34.0).height(8.0).background(theme::PREVIEW_TACTILE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::SURFACE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::PAGE).corner_radius(4.0),
+                    ].gap(7.0)
+                } else {
+                    hstack![
+                        vstack![].width(34.0).height(8.0).background(theme::PREVIEW_EDITORIAL).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::SURFACE).corner_radius(4.0),
+                        vstack![].width(34.0).height(8.0).background(theme::PAGE).corner_radius(4.0),
+                    ].gap(7.0)
+                },
             ]
             .gap(10.0)
             .padding(15.0)
-            .background(rgb(vm.surface_color))
+            .background(theme::SURFACE)
             .corner_radius(vm.radius)
-            .border(vm.border_width, rgb(style.accent_color))
+            .border(vm.border_width, theme::ACCENT)
         )
         .on_press(ui.send(SettingsEvent::ChooseStyle(style.id)))
     })
@@ -222,43 +272,43 @@ pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
     .separator(vstack![].height(10.0))
     .header(
         vstack![
-            text("APPEARANCE STUDIO").font(theme::EYEBROW).color(rgb(vm.accent_color)),
-            text("Make it yours.").font(theme::DISPLAY).color(rgb(vm.text_color)),
-            text("Choose a visual direction. Your selection is stored on this device.")
-                .font(theme::BODY).color(rgb(vm.muted_color)),
+            text("APPEARANCE STUDIO").font(theme::EYEBROW).color(theme::ACCENT),
+            text("Make it yours.").font(theme::DISPLAY).color(theme::TEXT),
+            text("Choose a visual direction. Your selection is saved locally. The current screen palette uses the Bento base while full preset rendering is being integrated.")
+                .font(theme::BODY).color(theme::MUTED),
             vstack![
-                text("CURRENT STYLE").font(theme::TINY).color(rgb(vm.muted_color)),
-                text(&vm.current_style).font(theme::CARD_TITLE).color(rgb(vm.text_color)),
+                text("SAVED PRESET").font(theme::TINY).color(theme::MUTED),
+                text(&vm.current_style).font(theme::CARD_TITLE).color(theme::TEXT),
             ]
             .gap(5.0)
             .padding(14.0)
-            .background(rgb(vm.surface_color))
+            .background(theme::SURFACE)
             .corner_radius(vm.radius)
-            .border(vm.border_width, rgb(vm.border_color)),
-            text("SYSTEM APPEARANCE").font(theme::EYEBROW).color(rgb(vm.muted_color)),
+            .border(vm.border_width, theme::BORDER),
+            text("SYSTEM APPEARANCE").font(theme::EYEBROW).color(theme::MUTED),
             hstack![
                 button("System").on_press(ui.set_color_scheme(ColorScheme::System)).flex(1.0),
                 button("Light").on_press(ui.set_color_scheme(ColorScheme::Light)).flex(1.0),
                 button("Dark").on_press(ui.set_color_scheme(ColorScheme::Dark)).flex(1.0),
             ].gap(8.0),
-            text("NINE VISUAL DIRECTIONS").font(theme::EYEBROW).color(rgb(vm.muted_color)),
+            text("NINE VISUAL DIRECTIONS").font(theme::EYEBROW).color(theme::MUTED),
             text("The five glass-inspired directions use lightweight layered surfaces; live blur is intentionally not required for older devices.")
-                .font(theme::CAPTION).color(rgb(vm.muted_color)),
+                .font(theme::CAPTION).color(theme::MUTED),
         ]
         .gap(13.0)
         .padding(20.0)
-        .background(rgb(vm.page_color))
+        .background(theme::PAGE)
     )
     .footer(
         vstack![
-            text("RUSTLITE  ·  VERSION 0.2.0").font(theme::TINY).color(rgb(vm.muted_color)),
+            text("RUSTLITE  ·  VERSION 0.2.0").font(theme::TINY).color(theme::MUTED),
             text("Appearance settings are stored locally using the Rust storage module.")
-                .font(theme::CAPTION).color(rgb(vm.muted_color)),
+                .font(theme::CAPTION).color(theme::MUTED),
             button("Reset visual style").on_press(ui.send(SettingsEvent::ResetStyle)),
         ]
         .gap(8.0)
         .padding(20.0)
-        .background(rgb(vm.page_color))
+        .background(theme::PAGE)
     )
-    .background(rgb(vm.page_color))
+    .background(theme::PAGE)
 }
