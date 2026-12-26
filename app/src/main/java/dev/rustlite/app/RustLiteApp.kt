@@ -314,7 +314,7 @@ private fun RouteContent(
         )
         AppRoute.Apps -> AppsScreen(palette, modules, reduceEffects, onOpenModule)
         AppRoute.Settings -> SettingsScreen(
-            palette, deviceProfile, memoryClass, lowRam, performance, reduceMotion,
+            palette, deviceProfile, memoryClass, lowRam, reduceEffects, performance, reduceMotion,
             onAppearance, onPerformance, onReduceMotion, onAbout
         )
         AppRoute.Appearance -> AppearanceScreen(
@@ -627,6 +627,7 @@ private fun SettingsScreen(
     deviceProfile: String,
     memoryClass: Int,
     lowRam: Boolean,
+    reduceEffects: Boolean,
     performance: String,
     reduceMotion: Boolean,
     onAppearance: () -> Unit,
@@ -642,7 +643,7 @@ private fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(13.dp)
     ) {
         PanelCard(
-            palette, lowRam,
+            palette, reduceEffects,
             Modifier.fillMaxWidth().clickable { onAppearance() },
             16.dp
         ) {
@@ -656,7 +657,7 @@ private fun SettingsScreen(
             }
         }
 
-        PanelCard(palette, lowRam, Modifier.fillMaxWidth(), 16.dp) {
+        PanelCard(palette, reduceEffects, Modifier.fillMaxWidth(), 16.dp) {
             Text("PERFORMANCE PROFILE", color = palette.text, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
             Spacer(Modifier.height(6.dp))
             Text(
@@ -679,7 +680,7 @@ private fun SettingsScreen(
             }
         }
 
-        PanelCard(palette, lowRam, Modifier.fillMaxWidth(), 15.dp) {
+        PanelCard(palette, reduceEffects, Modifier.fillMaxWidth(), 15.dp) {
             ToggleSetting(
                 title = "Reduce motion",
                 description = "Use simpler screen transitions.",
@@ -689,7 +690,7 @@ private fun SettingsScreen(
             )
         }
 
-        PanelCard(palette, lowRam, Modifier.fillMaxWidth(), 16.dp) {
+        PanelCard(palette, reduceEffects, Modifier.fillMaxWidth(), 16.dp) {
             Text("DEVICE PROFILE", color = palette.text, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
             Spacer(Modifier.height(7.dp))
             Text(deviceProfile, color = palette.accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
