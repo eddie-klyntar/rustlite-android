@@ -40,7 +40,7 @@ jobs:
       - name: Set up Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android,armv7-linux-androideabi
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
       - name: Install cargo-ndk
         run: cargo install cargo-ndk --locked
@@ -55,7 +55,7 @@ jobs:
         run: realnative check
 
       - name: Build Rust Android libraries
-        run: realnative build android
+        run: realnative build android --release
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
