@@ -34,3 +34,7 @@ The initial app targets Android 7.0 (API 24) and builds ARM64 (`arm64-v8a`) and 
 ## Status
 
 Early development. Not a production release.
+
+## CI
+
+Pushes to `main` and pull requests run the Android CI workflow. The workflow publishes a debug APK artifact when the build succeeds.
