@@ -18,6 +18,8 @@ pub fn app() -> App {
 
 #[rn::screen(logic = Home)]
 pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
+    ui.background_color(rgb(vm.page_color));
+    ui.on_appear(ui.send(HomeEvent::Refresh));
     list(&vm.modules, |item| {
         pressable(
             vstack![
@@ -99,6 +101,8 @@ pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
 
 #[rn::screen(logic = Apps)]
 pub fn apps(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
+    ui.background_color(rgb(vm.page_color));
+    ui.on_appear(ui.send(AppsEvent::Refresh));
     list(&vm.modules, |item| {
         pressable(
             hstack![
@@ -137,6 +141,7 @@ pub fn apps(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
 
 #[rn::screen(logic = ModuleDetail)]
 pub fn module_detail(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
+    ui.background_color(rgb(vm.page_color));
     ui.title(&vm.name);
     scroll(
         vstack![
@@ -183,6 +188,7 @@ pub fn module_detail(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
 
 #[rn::screen(logic = Settings)]
 pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
+    ui.background_color(rgb(vm.page_color));
     list(&vm.styles, |style| {
         pressable(
             vstack![
