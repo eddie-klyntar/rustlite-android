@@ -6,6 +6,11 @@ members = ["app-logic", "app-ui"]
 edition = "2024"
 rust-version = "1.85"
 version = "0.2.0"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ovvyx/realnative"
+homepage = "https://realnative.dev"
+keywords = ["ios", "android", "swiftui", "compose", "mobile"]
+categories = ["gui", "development-tools"]
 publish = false
 
 [profile.release]
