@@ -37,7 +37,7 @@ pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
             .padding(14.0)
             .background(theme::SURFACE)
             .corner_radius(theme::CARD_RADIUS)
-            .border(vm.border_width, theme::BORDER)
+            .border(theme::CARD_BORDER_WIDTH, theme::BORDER)
         )
         .on_press(ui.push_with(module_detail, &item.id))
     })
@@ -71,7 +71,7 @@ pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
             .padding(18.0)
             .gradient(theme::HERO_START, theme::HERO_END)
             .corner_radius(theme::CARD_RADIUS)
-            .border(vm.border_width, theme::BORDER),
+            .border(theme::CARD_BORDER_WIDTH, theme::BORDER),
             hstack![
                 text("THE COLLECTION").font(theme::EYEBROW).color(theme::MUTED).flex(1.0),
                 text("06 MODULES").font(theme::EYEBROW).color(theme::ACCENT),
@@ -125,7 +125,7 @@ pub fn apps(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
             .padding(14.0)
             .background(theme::SURFACE)
             .corner_radius(theme::CARD_RADIUS)
-            .border(vm.border_width, theme::BORDER)
+            .border(theme::CARD_BORDER_WIDTH, theme::BORDER)
         )
         .on_press(ui.push_with(module_detail, &item.id))
     })
@@ -168,7 +168,7 @@ pub fn module_detail(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
                 .padding(14.0)
                 .background(theme::SURFACE)
                 .corner_radius(theme::CARD_RADIUS)
-                .border(vm.border_width, theme::BORDER)
+                .border(theme::CARD_BORDER_WIDTH, theme::BORDER)
             }),
             vstack![
                 text("THIS MODULE IS NOT IMPLEMENTED YET").font(theme::SMALL_LABEL).color(theme::TEXT),
@@ -179,7 +179,7 @@ pub fn module_detail(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
             .padding(16.0)
             .background(theme::SURFACE)
             .corner_radius(theme::CARD_RADIUS)
-            .border(vm.border_width, theme::BORDER),
+            .border(theme::CARD_BORDER_WIDTH, theme::BORDER),
             button("Back to the suite").on_press(ui.pop()),
         ]
         .gap(16.0)
@@ -267,7 +267,7 @@ pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
             .padding(15.0)
             .background(theme::SURFACE)
             .corner_radius(theme::CARD_RADIUS)
-            .border(vm.border_width, theme::ACCENT)
+            .border(theme::CARD_BORDER_WIDTH, theme::ACCENT)
         )
         .on_press(ui.send(SettingsEvent::ChooseStyle(style.id)))
     })
@@ -287,7 +287,7 @@ pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
             .padding(14.0)
             .background(theme::SURFACE)
             .corner_radius(theme::CARD_RADIUS)
-            .border(vm.border_width, theme::BORDER),
+            .border(theme::CARD_BORDER_WIDTH, theme::BORDER),
             text("SYSTEM APPEARANCE").font(theme::EYEBROW).color(theme::MUTED),
             hstack![
                 button("System").on_press(ui.set_color_scheme(ColorScheme::System)).flex(1.0),
