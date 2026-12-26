@@ -1190,7 +1190,7 @@ private fun Text(
     letterSpacing: TextUnit = TextUnit.Unspecified,
     lineHeight: TextUnit = TextUnit.Unspecified,
     fontFamily: FontFamily? = null,
-    textAlign: TextAlign? = null,
+    textAlign: TextAlign = TextAlign.Start,
     maxLines: Int = Int.MAX_VALUE
 ) {
     BasicText(
@@ -1203,7 +1203,7 @@ private fun Text(
             letterSpacing = letterSpacing,
             lineHeight = lineHeight,
             fontFamily = fontFamily,
-            textAlign = textAlign ?: TextAlign.Start
+            textAlign = textAlign
         ),
         maxLines = maxLines
     )
