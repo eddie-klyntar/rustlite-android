@@ -14,7 +14,7 @@ categories = ["gui", "development-tools"]
 publish = false
 
 [workspace.dependencies]
-realnative = { path = ".realnative/framework/crates/realnative", version = "=0.1.0-alpha.13" }
+realnative = "=0.1.0-alpha.13"
 
 [profile.release]
 lto = "thin"
