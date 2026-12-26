@@ -156,8 +156,7 @@ private fun RustLiteHome() {
                 Column(modifier = Modifier.weight(1f)) {
                     Text("BUILT FOR THE LONG RUN", color = Color(0xFFD9B9FF), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Spacer(Modifier.height(7.dp))
-                    Text("Less overhead.
-More possibility.", color = White, fontSize = 20.sp, fontWeight = FontWeight.Bold, lineHeight = 25.sp)
+                    Text("Less overhead.\nMore possibility.", color = White, fontSize = 20.sp, fontWeight = FontWeight.Bold, lineHeight = 25.sp)
                     Spacer(Modifier.height(7.dp))
                     Text("Offline-first · Efficient · Modular", color = Color(0xFFC5B8D9), fontSize = 11.sp)
                 }
