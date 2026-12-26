@@ -36,7 +36,7 @@ pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
             .gap(10.0)
             .padding(14.0)
             .background(theme::SURFACE)
-            .corner_radius(vm.radius)
+            .corner_radius(theme::CARD_RADIUS)
             .border(vm.border_width, theme::BORDER)
         )
         .on_press(ui.push_with(module_detail, &item.id))
@@ -70,7 +70,7 @@ pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
             .gap(8.0)
             .padding(18.0)
             .gradient(theme::HERO_START, theme::HERO_END)
-            .corner_radius(vm.radius)
+            .corner_radius(theme::CARD_RADIUS)
             .border(vm.border_width, theme::BORDER),
             hstack![
                 text("THE COLLECTION").font(theme::EYEBROW).color(theme::MUTED).flex(1.0),
@@ -106,11 +106,14 @@ pub fn apps(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
     list(&vm.modules, |item| {
         pressable(
             hstack![
-                text(&item.symbol).font(theme::ICON).color(theme::MODULE_ACCENT)
-                    .width(44.0).height(44.0)
-                    .background(theme::SURFACE_ALT)
-                    .corner_radius(12.0)
-                    .align(Align::Center),
+                vstack![
+                    text(&item.symbol).font(theme::ICON).color(theme::MODULE_ACCENT),
+                ]
+                .justify(Justify::Center)
+                .align(Align::Center)
+                .width(44.0).height(44.0)
+                .background(theme::SURFACE_ALT)
+                .corner_radius(12.0),
                 vstack![
                     text(&item.name).font(theme::CARD_TITLE).color(theme::TEXT),
                     text(&item.description).font(theme::CAPTION).color(theme::MUTED),
@@ -121,7 +124,7 @@ pub fn apps(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
             .align(Align::Center)
             .padding(14.0)
             .background(theme::SURFACE)
-            .corner_radius(vm.radius)
+            .corner_radius(theme::CARD_RADIUS)
             .border(vm.border_width, theme::BORDER)
         )
         .on_press(ui.push_with(module_detail, &item.id))
@@ -164,7 +167,7 @@ pub fn module_detail(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
                 .gap(12.0)
                 .padding(14.0)
                 .background(theme::SURFACE)
-                .corner_radius(vm.radius)
+                .corner_radius(theme::CARD_RADIUS)
                 .border(vm.border_width, theme::BORDER)
             }),
             vstack![
@@ -175,7 +178,7 @@ pub fn module_detail(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
             .gap(8.0)
             .padding(16.0)
             .background(theme::SURFACE)
-            .corner_radius(vm.radius)
+            .corner_radius(theme::CARD_RADIUS)
             .border(vm.border_width, theme::BORDER),
             button("Back to the suite").on_press(ui.pop()),
         ]
@@ -263,7 +266,7 @@ pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
             .gap(10.0)
             .padding(15.0)
             .background(theme::SURFACE)
-            .corner_radius(vm.radius)
+            .corner_radius(theme::CARD_RADIUS)
             .border(vm.border_width, theme::ACCENT)
         )
         .on_press(ui.send(SettingsEvent::ChooseStyle(style.id)))
@@ -283,7 +286,7 @@ pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
             .gap(5.0)
             .padding(14.0)
             .background(theme::SURFACE)
-            .corner_radius(vm.radius)
+            .corner_radius(theme::CARD_RADIUS)
             .border(vm.border_width, theme::BORDER),
             text("SYSTEM APPEARANCE").font(theme::EYEBROW).color(theme::MUTED),
             hstack![
