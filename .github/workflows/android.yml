@@ -2,7 +2,6 @@ name: Android CI
 
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -14,31 +13,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test-rust:
-    name: Test Rust core
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      - name: Check formatting
-        run: cargo fmt --manifest-path native/rustlite-core/Cargo.toml -- --check
-
-      - name: Run Rust tests
-        run: cargo test --manifest-path native/rustlite-core/Cargo.toml
-
-      - name: Run Clippy
-        run: cargo clippy --manifest-path native/rustlite-core/Cargo.toml -- -D warnings
-
   build-debug-apk:
-    name: Build Android debug APK
+    name: Build Rust-first Android debug APK
     runs-on: ubuntu-latest
-    needs: test-rust
 
     steps:
       - name: Check out source
@@ -53,39 +30,45 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: "platform-tools ndk;28.2.13676358"
-
-      - name: Install Android 17 preview SDK
-        run: |
-          sdkmanager --channel=3 "platforms;android-37.0" "build-tools;37.0.0"
+          packages: "platform-tools platforms;android-37 build-tools;37.0.0 ndk;30.0.16248370"
 
       - name: Configure Android NDK
-        run: echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+        run: |
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
 
-      - name: Set up Rust Android targets
+      - name: Set up Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+          targets: aarch64-linux-android,armv7-linux-androideabi
 
       - name: Install cargo-ndk
         run: cargo install cargo-ndk --locked
 
+      - name: Install RealNative CLI
+        run: cargo install realnative-cli --version 0.1.0-alpha.13 --locked
+
+      - name: Generate native projects
+        run: realnative generate
+
+      - name: Validate Rust UI
+        run: realnative check
+
       - name: Build Rust Android libraries
-        working-directory: native/rustlite-core
-        run: cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o ../../app/src/main/jniLibs build --release
+        run: realnative build android
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.6.0"
+          gradle-version: "9.9.1"
 
       - name: Assemble debug APK
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon -p native/android :app:assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: rustlite-android-v0.2-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: native/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

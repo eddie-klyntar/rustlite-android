@@ -1,0 +1,12 @@
+[app]
+name = "RustLite"
+bundle_id = "dev.rustlite.app"
+kotlin_package = "dev.rustlite.app"
+start_screen = "home"
+source_language = "en"
+
+[android]
+min_sdk = 24
+
+[framework]
+version = "0.1.0-alpha.13"

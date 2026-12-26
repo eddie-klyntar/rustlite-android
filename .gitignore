@@ -1,0 +1,8 @@
+/target/
+/.realnative/
+/generated/
+/native/android/local.properties
+/native/android/.gradle/
+/native/android/.kotlin/
+/native/android/build/
+/native/android/app/build/

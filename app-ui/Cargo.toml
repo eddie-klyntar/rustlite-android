@@ -1,0 +1,9 @@
+[package]
+name = "app-ui"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+realnative = "=0.1.0-alpha.13"
+app-logic = { path = "../app-logic" }

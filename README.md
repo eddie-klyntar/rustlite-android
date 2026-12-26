@@ -1,52 +1,63 @@
 # RustLite Android
 
-Modern Android software that respects limited hardware without compromising on design or useful features.
+**Modern, lightweight Android software. Built Rust-first.**
 
-**Project principle: Remove waste, not features.**
+RustLite is an application ecosystem for devices across generations: from low-memory ARMv7 phones to modern ARM64 hardware.
 
-## v0.2 — Design and architecture refactor
+> Remove waste, not features.
 
-This release replaces the starter-style dashboard with a custom RustLite interface, a persistent nine-style appearance system, working navigation, adaptive device profiles and a Rust-owned catalog/token layer.
+## v0.2 — Rust-first UI refactor
 
-### What's included
+This branch experiments with [RealNative](https://realnative.dev/), an alpha framework that lets us author screens and application logic in Rust and generate native Jetpack Compose UI for Android.
 
-- Custom RustLite visual identity and launcher icon.
-- Working Home, Apps, Settings, Appearance, About and module-detail navigation.
-- Nine appearance presets: Classic Frosted, Smoked Dark, Aurora Glass, Crystal Clear, Layered Liquid, Bento Minimal, Neo-Brutalist, Tactile Soft 3D and Editorial Minimal.
-- Theme catalog, palette tokens and app catalog owned by the Rust core and exposed through JNI.
-- Persistent appearance and performance preferences.
-- Edge-to-edge layout with safe drawing insets and display-cutout handling.
-- Low-memory fallback that avoids expensive blur and reduces decorative effects.
-- ARMv7, ARM64 and x86_64 native build targets.
-- Android API 24 minimum, API 37 compile SDK and API 36 target SDK.
+- UI screen definitions and app state live in Rust.
+- Android UI is generated as native Compose source at build time.
+- Native navigation and platform controls are provided by the generated host app.
+- Local appearance preferences use the Rust storage module.
+- Kotlin is kept to the Android application entry point and platform-specific adapters.
 
-The glass presets use restrained translucent layers rather than live backdrop blur. This keeps the visual language available without making a blur pipeline mandatory on low-memory devices.
+RealNative is currently alpha; this branch is an architecture experiment and is not yet the production default.
 
-## Architecture
+## Visual identity
 
-- **Rust core:** theme catalog, palette tokens, module catalog and device-profile decisions.
-- **Android host:** lifecycle, system bars, permissions and platform integration.
-- **UI layer:** a custom component system with no Material 3 widgets; Compose Foundation is currently used as the native drawing/input host while the Rust-authored UI experiment is evaluated separately.
+The default appearance is **Bento Minimal**: solid dark surfaces, deliberate typography, compact information hierarchy and a restrained violet accent.
 
-Frameworks are selected per product requirement. The project is not committed to one universal UI framework.
+The Appearance Studio offers nine directions:
+1. Classic Frost
+2. Smoked Glass
+3. Aurora Glass
+4. Crystal Glass
+5. Layered Liquid
+6. Bento Minimal
+7. Neo Brutalist
+8. Tactile Soft 3D
+9. Editorial Minimal
 
-## Build
+The glass-inspired directions use lightweight layered surfaces. Heavy live blur is not required, so older devices remain first-class targets.
 
-The GitHub Actions workflow:
-1. Runs Rust formatting, unit tests and Clippy.
-2. Installs Android SDK/NDK and Rust Android targets.
-3. Builds Rust shared libraries for ARMv7, ARM64 and x86_64.
-4. Packages a debug APK and uploads it as an artifact.
+## Device and Android targets
 
-## Compatibility strategy
+- Minimum Android: 7.0 / API 24
+- Compile SDK: API 37
+- Target SDK: API 36
+- ABIs: ARMv7 (armeabi-v7a) and ARM64 (arm64-v8a)
 
-- Minimum: Android 7.0 / API 24.
-- Modern compile SDK: API 37.
-- Target SDK: API 36.
-- Device profiles adapt decorative effects to memory class and Android low-RAM device classification.
+The same app is intended to adapt across older 1–2 GB phones and newer 6–12 GB devices. Physical-device profiling remains required.
 
-The Galaxy M01 Core remains the low-memory stress device. The Galaxy J7 Pro covers older Android compatibility, while the Galaxy A33 validates modern screen dimensions, system insets and adaptive presentation.
+## Build in CI
+
+GitHub Actions installs Rust, Android SDK/NDK, RealNative CLI and Gradle, then:
+
+1. Generates the native host projects.
+2. Validates the Rust-authored UI.
+3. Builds the Rust Android libraries for ARMv7 and ARM64.
+4. Assembles the debug APK.
+5. Uploads the APK as a workflow artifact.
+
+## Current scope
+
+The dashboard, module navigation, appearance selection, system colour-scheme selection and local theme persistence are functional. The Files, Text, Fetch, Audio, Reader and Tools modules are product entries with planned capabilities; their actual engines will be developed separately.
 
 ## Status
 
-Early development. v0.2 is a functional interface foundation; the individual Files, Text, Fetch, Audio, Reader and Tools products are still separate implementation milestones.
+Experimental v0.2 branch. Do not merge into main until CI and physical-device validation are complete.

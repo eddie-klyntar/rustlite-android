@@ -1,0 +1,13 @@
+[package]
+name = "app-logic"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "app_logic"
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+uniffi = "=0.32.2"
+storage = { package = "realnative-storage", path = "../.realnative/framework/modules/storage" }
