@@ -250,9 +250,7 @@ mod tests {
     #[test]
     fn theme_ids_are_unique() {
         for (index, theme) in THEMES.iter().enumerate() {
-            assert!(!THEMES[index + 1..]
-                .iter()
-                .any(|other| other.id == theme.id));
+            assert!(!THEMES[index + 1..].iter().any(|other| other.id == theme.id));
         }
     }
 
