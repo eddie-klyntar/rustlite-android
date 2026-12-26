@@ -14,9 +14,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test-rust:
+    name: Test Rust core
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Check formatting
+        run: cargo fmt --manifest-path native/rustlite-core/Cargo.toml -- --check
+
+      - name: Run Rust tests
+        run: cargo test --manifest-path native/rustlite-core/Cargo.toml
+
+      - name: Run Clippy
+        run: cargo clippy --manifest-path native/rustlite-core/Cargo.toml -- -D warnings
+
   build-debug-apk:
     name: Build Android debug APK
     runs-on: ubuntu-latest
+    needs: test-rust
 
     steps:
       - name: Check out source
@@ -31,27 +53,27 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: "platform-tools platforms;android-35 build-tools;35.0.0 ndk;27.2.12479018"
+          packages: "platform-tools platforms;android-37 build-tools;37.0.0 ndk;28.2.13676358"
 
       - name: Configure Android NDK
-        run: echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+        run: echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
 
-      - name: Set up Rust toolchain
+      - name: Set up Rust Android targets
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android,armv7-linux-androideabi
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
 
       - name: Install cargo-ndk
         run: cargo install cargo-ndk --locked
 
       - name: Build Rust Android libraries
         working-directory: native/rustlite-core
-        run: cargo ndk -t arm64-v8a -t armeabi-v7a -o ../../app/src/main/jniLibs build --release
+        run: cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o ../../app/src/main/jniLibs build --release
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.9"
+          gradle-version: "9.6.0"
 
       - name: Assemble debug APK
         run: gradle --no-daemon :app:assembleDebug
@@ -59,7 +81,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: rustlite-android-debug
+          name: rustlite-android-v0.2-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

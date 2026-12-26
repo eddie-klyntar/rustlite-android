@@ -1,40 +1,52 @@
 # RustLite Android
 
-Modern, lightweight Android applications built with Rust and native platform technologies.
+Modern Android software that respects limited hardware without compromising on design or useful features.
 
-**Project principle:** Remove waste, not features.
+**Project principle: Remove waste, not features.**
 
-## First milestone — v0.1
+## v0.2 — Design and architecture refactor
 
-The initial build establishes:
-- A native Android application shell with a modern RustLite dashboard.
-- A small Rust shared library called through JNI.
-- A GitHub Actions workflow that builds a debug APK for ARM64 and 32-bit ARM.
-- A baseline suitable for testing on older Android hardware.
+This release replaces the starter-style dashboard with a custom RustLite interface, a persistent nine-style appearance system, working navigation, adaptive device profiles and a Rust-owned catalog/token layer.
 
-## Technology
+### What's included
 
-- Kotlin + Jetpack Compose for the Android UI and platform integration.
-- Rust for portable application logic, exposed through JNI.
-- Gradle and Android SDK/NDK for Android packaging.
-- GitHub Actions for repeatable CI builds.
+- Custom RustLite visual identity and launcher icon.
+- Working Home, Apps, Settings, Appearance, About and module-detail navigation.
+- Nine appearance presets: Classic Frosted, Smoked Dark, Aurora Glass, Crystal Clear, Layered Liquid, Bento Minimal, Neo-Brutalist, Tactile Soft 3D and Editorial Minimal.
+- Theme catalog, palette tokens and app catalog owned by the Rust core and exposed through JNI.
+- Persistent appearance and performance preferences.
+- Edge-to-edge layout with safe drawing insets and display-cutout handling.
+- Low-memory fallback that avoids expensive blur and reduces decorative effects.
+- ARMv7, ARM64 and x86_64 native build targets.
+- Android API 24 minimum, API 37 compile SDK and API 36 target SDK.
 
-Framework choices remain per-application; this repository is the first Android app foundation, not a commitment to one UI framework for the entire ecosystem.
+The glass presets use restrained translucent layers rather than live backdrop blur. This keeps the visual language available without making a blur pipeline mandatory on low-memory devices.
+
+## Architecture
+
+- **Rust core:** theme catalog, palette tokens, module catalog and device-profile decisions.
+- **Android host:** lifecycle, system bars, permissions and platform integration.
+- **UI layer:** a custom component system with no Material 3 widgets; Compose Foundation is currently used as the native drawing/input host while the Rust-authored UI experiment is evaluated separately.
+
+Frameworks are selected per product requirement. The project is not committed to one universal UI framework.
 
 ## Build
 
-The CI workflow installs the Android SDK/NDK and Rust Android targets, builds the Rust shared library, then packages the Android app.
+The GitHub Actions workflow:
+1. Runs Rust formatting, unit tests and Clippy.
+2. Installs Android SDK/NDK and Rust Android targets.
+3. Builds Rust shared libraries for ARMv7, ARM64 and x86_64.
+4. Packages a debug APK and uploads it as an artifact.
 
-The generated debug APK is uploaded as a GitHub Actions artifact.
+## Compatibility strategy
 
-## Compatibility target
+- Minimum: Android 7.0 / API 24.
+- Modern compile SDK: API 37.
+- Target SDK: API 36.
+- Device profiles adapt decorative effects to memory class and Android low-RAM device classification.
 
-The initial app targets Android 7.0 (API 24) and builds ARM64 (`arm64-v8a`) and 32-bit ARM (`armeabi-v7a`) native libraries. Actual compatibility and performance must be verified on physical devices.
+The Galaxy M01 Core remains the low-memory stress device. The Galaxy J7 Pro covers older Android compatibility, while the Galaxy A33 validates modern screen dimensions, system insets and adaptive presentation.
 
 ## Status
 
-Early development. Not a production release.
-
-## CI
-
-Pushes to `main` and pull requests run the Android CI workflow. The workflow publishes a debug APK artifact when the build succeeds.
+Early development. v0.2 is a functional interface foundation; the individual Files, Text, Fetch, Audio, Reader and Tools products are still separate implementation milestones.
