@@ -38,8 +38,8 @@ The glass-inspired directions use lightweight layered surfaces. Heavy live blur 
 ## Device and Android targets
 
 - Minimum Android: 7.0 / API 24
-- Compile SDK: API 36
-- Target SDK: API 36
+- Compile SDK: API 37.2 (Android 17 QPR2)
+- Target SDK: API 36 (runtime behavior opt-in remains separate)
 - ABIs: ARMv7 (armeabi-v7a) and ARM64 (arm64-v8a)
 
 The same app is intended to adapt across older 1–2 GB phones and newer 6–12 GB devices. Physical-device profiling remains required.
