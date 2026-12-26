@@ -1203,7 +1203,7 @@ private fun Text(
             letterSpacing = letterSpacing,
             lineHeight = lineHeight,
             fontFamily = fontFamily,
-            textAlign = textAlign
+            textAlign = textAlign ?: TextAlign.Start
         ),
         maxLines = maxLines
     )
