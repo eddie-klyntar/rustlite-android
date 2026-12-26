@@ -2,26 +2,26 @@
 
 ## Current physical devices
 
-| Device | Test role |
-|---|---|
-| Galaxy M01 Core | Low-memory and slower-GPU stress profile |
-| Galaxy J7 Pro | Older Android and legacy compatibility |
-| Galaxy A33 | Modern screen, insets and responsive layout |
+| Device | Test role | Current baseline |
+|---|---|---|
+| Galaxy M01 Core | Low-memory and slower-GPU stress profile | v0.1 launched successfully |
+| Galaxy J7 Pro | Older Android and legacy compatibility | Available for testing |
+| Galaxy A33 | Modern screen, insets and responsive layout | v0.1 launched successfully |
 
 ## Smoke-test checklist
 
 - [ ] App launches without a crash.
 - [ ] Status bar icons and content do not overlap.
-- [ ] Navigation bar does not cover the bottom navigation.
+- [ ] Navigation bar does not cover bottom navigation.
 - [ ] Home, Apps and Settings navigation works.
 - [ ] Every module tile opens its detail page.
 - [ ] Appearance page loads all nine presets.
 - [ ] Selecting a theme immediately updates the interface.
 - [ ] Selected theme survives app restart.
-- [ ] Performance profile and Reduce Motion survive app restart.
-- [ ] Low-RAM device receives the reduced-effects profile.
+- [ ] System / Light / Dark choice behaves as expected.
 - [ ] Text remains readable at larger system font scales.
 - [ ] Portrait and landscape layouts remain usable.
+- [ ] No unwanted blur or transparency effects are forced on low-end hardware.
 
 ## Useful ADB checks
 
@@ -33,3 +33,5 @@ adb shell getprop ro.product.cpu.abilist
 ```
 
 Capture results separately for each device and compare cold starts, peak/idle memory and interaction smoothness. Do not infer performance from APK build success alone.
+
+The v0.2 experimental package must be evaluated independently; a successful v0.1 install does not prove compatibility or performance for the new UI stack.
