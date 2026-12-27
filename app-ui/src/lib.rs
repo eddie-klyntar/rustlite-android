@@ -1167,7 +1167,7 @@ pub fn settings_content(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
 
 #[rn::fragment]
 pub fn text_inputs(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
-    if is_frost {
+    if vm.theme.is_frost {
         vstack![
             theme_accent("DOCUMENT NAME", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
             input(&vm.document_name).placeholder("Untitled.txt").placeholder_color(theme::FROST_MUTED).plain().on_change(ui.send_with(TextEvent::NameChanged)),
@@ -1175,7 +1175,7 @@ pub fn text_inputs(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
             input(&vm.content).placeholder("Start writing…").placeholder_color(theme::FROST_MUTED).plain().multiline().min_height(280.0)
                 .on_change(ui.send_with(TextEvent::ContentChanged)).on_blur(ui.send(TextEvent::AutoSave)),
         ].gap(10.0).padding(14.0).background(theme::FROST_SURFACE).corner_radius(22.0).border(1.0, theme::FROST_BORDER)
-    } else if is_smoked {
+    } else if vm.theme.is_smoked {
         vstack![
             theme_accent("DOCUMENT NAME", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
             input(&vm.document_name).placeholder("Untitled.txt").placeholder_color(theme::SMOKED_MUTED).plain().on_change(ui.send_with(TextEvent::NameChanged)),
@@ -1183,7 +1183,7 @@ pub fn text_inputs(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
             input(&vm.content).placeholder("Start writing…").placeholder_color(theme::SMOKED_MUTED).plain().multiline().min_height(280.0)
                 .on_change(ui.send_with(TextEvent::ContentChanged)).on_blur(ui.send(TextEvent::AutoSave)),
         ].gap(10.0).padding(14.0).background(theme::SMOKED_SURFACE).corner_radius(24.0).border(1.0, theme::SMOKED_BORDER)
-    } else if is_aurora {
+    } else if vm.theme.is_aurora {
         vstack![
             theme_accent("DOCUMENT NAME", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
             input(&vm.document_name).placeholder("Untitled.txt").placeholder_color(theme::AURORA_MUTED).plain().on_change(ui.send_with(TextEvent::NameChanged)),
@@ -1191,7 +1191,7 @@ pub fn text_inputs(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
             input(&vm.content).placeholder("Start writing…").placeholder_color(theme::AURORA_MUTED).plain().multiline().min_height(280.0)
                 .on_change(ui.send_with(TextEvent::ContentChanged)).on_blur(ui.send(TextEvent::AutoSave)),
         ].gap(10.0).padding(14.0).background(theme::AURORA_SURFACE).corner_radius(24.0).border(1.0, theme::AURORA_BORDER)
-    } else if is_crystal {
+    } else if vm.theme.is_crystal {
         vstack![
             theme_accent("DOCUMENT NAME", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
             input(&vm.document_name).placeholder("Untitled.txt").placeholder_color(theme::CRYSTAL_MUTED).plain().on_change(ui.send_with(TextEvent::NameChanged)),
@@ -1199,7 +1199,7 @@ pub fn text_inputs(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
             input(&vm.content).placeholder("Start writing…").placeholder_color(theme::CRYSTAL_MUTED).plain().multiline().min_height(280.0)
                 .on_change(ui.send_with(TextEvent::ContentChanged)).on_blur(ui.send(TextEvent::AutoSave)),
         ].gap(10.0).padding(14.0).background(theme::CRYSTAL_SURFACE).corner_radius(26.0).border(1.0, theme::CRYSTAL_BORDER)
-    } else if is_liquid {
+    } else if vm.theme.is_liquid {
         vstack![
             theme_accent("DOCUMENT NAME", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
             input(&vm.document_name).placeholder("Untitled.txt").placeholder_color(theme::LIQUID_MUTED).plain().on_change(ui.send_with(TextEvent::NameChanged)),
@@ -1207,7 +1207,7 @@ pub fn text_inputs(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
             input(&vm.content).placeholder("Start writing…").placeholder_color(theme::LIQUID_MUTED).plain().multiline().min_height(280.0)
                 .on_change(ui.send_with(TextEvent::ContentChanged)).on_blur(ui.send(TextEvent::AutoSave)),
         ].gap(10.0).padding(14.0).background(theme::LIQUID_SURFACE).corner_radius(28.0).border(1.0, theme::LIQUID_BORDER)
-    } else if is_bento {
+    } else if vm.theme.is_bento {
         vstack![
             theme_accent("DOCUMENT NAME", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
             input(&vm.document_name).placeholder("Untitled.txt").placeholder_color(theme::BENTO_MUTED).plain().on_change(ui.send_with(TextEvent::NameChanged)),
@@ -1215,7 +1215,7 @@ pub fn text_inputs(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
             input(&vm.content).placeholder("Start writing…").placeholder_color(theme::BENTO_MUTED).plain().multiline().min_height(280.0)
                 .on_change(ui.send_with(TextEvent::ContentChanged)).on_blur(ui.send(TextEvent::AutoSave)),
         ].gap(10.0).padding(14.0).background(theme::BENTO_SURFACE).corner_radius(18.0).border(1.0, theme::BENTO_BORDER)
-    } else if is_brutal {
+    } else if vm.theme.is_brutal {
         vstack![
             theme_accent("DOCUMENT NAME", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
             input(&vm.document_name).placeholder("Untitled.txt").placeholder_color(theme::BRUTAL_MUTED).plain().on_change(ui.send_with(TextEvent::NameChanged)),
@@ -1223,7 +1223,7 @@ pub fn text_inputs(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
             input(&vm.content).placeholder("Start writing…").placeholder_color(theme::BRUTAL_MUTED).plain().multiline().min_height(280.0)
                 .on_change(ui.send_with(TextEvent::ContentChanged)).on_blur(ui.send(TextEvent::AutoSave)),
         ].gap(10.0).padding(14.0).background(theme::BRUTAL_SURFACE).corner_radius(6.0).border(2.0, theme::BRUTAL_BORDER)
-    } else if is_tactile {
+    } else if vm.theme.is_tactile {
         vstack![
             theme_accent("DOCUMENT NAME", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
             input(&vm.document_name).placeholder("Untitled.txt").placeholder_color(theme::TACTILE_MUTED).plain().on_change(ui.send_with(TextEvent::NameChanged)),
@@ -1231,7 +1231,7 @@ pub fn text_inputs(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
             input(&vm.content).placeholder("Start writing…").placeholder_color(theme::TACTILE_MUTED).plain().multiline().min_height(280.0)
                 .on_change(ui.send_with(TextEvent::ContentChanged)).on_blur(ui.send(TextEvent::AutoSave)),
         ].gap(10.0).padding(14.0).background(theme::TACTILE_SURFACE).corner_radius(24.0).border(1.0, theme::TACTILE_BORDER)
-    } else if is_editorial {
+    } else if vm.theme.is_editorial {
         vstack![
             theme_accent("DOCUMENT NAME", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
             input(&vm.document_name).placeholder("Untitled.txt").placeholder_color(theme::EDITORIAL_MUTED).plain().on_change(ui.send_with(TextEvent::NameChanged)),
