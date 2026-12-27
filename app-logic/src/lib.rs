@@ -9,6 +9,33 @@ uniffi::setup_scaffolding!();
 const STYLE_KEY: &str = "appearance.style";
 const DEFAULT_STYLE: i32 = 5;
 
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct ThemeFlags {
+    pub is_classic_frost: bool,
+    pub is_smoked_glass: bool,
+    pub is_aurora_glass: bool,
+    pub is_crystal_glass: bool,
+    pub is_layered_liquid: bool,
+    pub is_bento_minimal: bool,
+    pub is_neo_brutalist: bool,
+    pub is_tactile_soft_3d: bool,
+    pub is_editorial_minimal: bool,
+}
+
+fn theme_flags(id: i32) -> ThemeFlags {
+    ThemeFlags {
+        is_classic_frost: id == 0,
+        is_smoked_glass: id == 1,
+        is_aurora_glass: id == 2,
+        is_crystal_glass: id == 3,
+        is_layered_liquid: id == 4,
+        is_bento_minimal: id == 5,
+        is_neo_brutalist: id == 6,
+        is_tactile_soft_3d: id == 7,
+        is_editorial_minimal: id == 8,
+    }
+}
+
 #[derive(Clone)]
 struct Palette {
     name: &'static str,
@@ -130,6 +157,7 @@ fn modules() -> Vec<ModuleRow> {
 
 #[derive(uniffi::Record, Clone, Debug)]
 pub struct HomeVm {
+    pub theme: ThemeFlags,
     pub modules: Vec<ModuleRow>,
     pub style_name: String,
     pub page_color: u32,
@@ -146,8 +174,10 @@ pub struct HomeVm {
 }
 
 fn home_vm() -> HomeVm {
-    let p = palette_for(current_style_id());
+    let style_id = current_style_id();
+    let p = palette_for(style_id);
     HomeVm {
+        theme: theme_flags(style_id),
         modules: modules(),
         style_name: p.name.into(),
         page_color: p.page,
@@ -239,6 +269,8 @@ fn module_copy(id: &str) -> (&'static str, &'static str, &'static str, Vec<Featu
 
 #[derive(uniffi::Record, Clone, Debug)]
 pub struct ModuleDetailVm {
+    pub theme: ThemeFlags,
+    pub is_text_module: bool,
     pub id: String,
     pub name: String,
     pub description: String,
@@ -270,9 +302,12 @@ impl ModuleDetail {
     pub fn new(id: String) -> Self { Self { id } }
 
     pub fn view(&self) -> ModuleDetailVm {
-        let p = palette_for(current_style_id());
+        let style_id = current_style_id();
+        let p = palette_for(style_id);
         let (name, description, category, features) = module_copy(&self.id);
         ModuleDetailVm {
+            theme: theme_flags(style_id),
+            is_text_module: self.id == "text",
             id: self.id.clone(),
             name: name.into(),
             description: description.into(),
@@ -316,6 +351,7 @@ pub struct ThemeChoiceVm {
 
 #[derive(uniffi::Record, Clone, Debug)]
 pub struct SettingsVm {
+    pub theme: ThemeFlags,
     pub styles: Vec<ThemeChoiceVm>,
     pub current_style: String,
     pub page_color: u32,
@@ -354,6 +390,7 @@ fn settings_vm() -> SettingsVm {
     }).collect();
 
     SettingsVm {
+        theme: theme_flags(selected),
         styles,
         current_style: current.name.into(),
         page_color: current.page,
@@ -410,5 +447,381 @@ mod tests {
         assert_eq!(entries.len(), 6);
         let ids: std::collections::HashSet<_> = entries.iter().map(|item| item.id.as_str()).collect();
         assert_eq!(ids.len(), entries.len());
+    }
+}
+
+
+// -----------------------------------------------------------------------------
+// Text — a real plain-text workspace, not a module-detail placeholder.
+// Files remain ordinary UTF-8 files in the app's private data directory.
+// -----------------------------------------------------------------------------
+
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct TextDocumentRow {
+    pub id: String,
+    pub name: String,
+    pub detail: String,
+}
+
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct TextVm {
+    pub theme: ThemeFlags,
+    pub documents: Vec<TextDocumentRow>,
+    pub document_name: String,
+    pub content: String,
+    pub status: String,
+    pub has_active_document: bool,
+    pub is_dirty: bool,
+    pub can_save: bool,
+    pub can_export: bool,
+    pub has_recovery: bool,
+    pub recovery_name: String,
+    pub has_message: bool,
+    pub message: String,
+    pub is_empty: bool,
+}
+
+#[derive(uniffi::Enum, Clone, Debug)]
+pub enum TextEvent {
+    Refresh,
+    NewDocument,
+    Open(String),
+    NameChanged(String),
+    ContentChanged(String),
+    Save,
+    AutoSave,
+    RecoverDraft,
+    DiscardRecovery,
+    Delete(String),
+    Import,
+    Export,
+    Share,
+}
+
+struct TextState {
+    document_name: String,
+    file_name: Option<String>,
+    content: String,
+    dirty: bool,
+    message: String,
+}
+
+impl Default for TextState {
+    fn default() -> Self {
+        Self {
+            document_name: "Untitled.txt".into(),
+            file_name: None,
+            content: String::new(),
+            dirty: false,
+            message: String::new(),
+        }
+    }
+}
+
+fn text_directory() -> PathBuf {
+    let base = storage::app_paths().map_or_else(
+        || std::env::temp_dir().join("rustlite-text-tests"),
+        |paths| PathBuf::from(paths.data_dir()),
+    );
+    let dir = base.join("text");
+    let _ = std::fs::create_dir_all(&dir);
+    dir
+}
+
+fn recovery_file() -> PathBuf { text_directory().join(".editor-recovery") }
+fn recovery_name_file() -> PathBuf { text_directory().join(".editor-recovery-name") }
+fn recovery_target_file() -> PathBuf { text_directory().join(".editor-recovery-target") }
+
+fn safe_text_name(raw: &str) -> String {
+    let cleaned: String = raw.chars()
+        .filter(|c| !"/\\\\:*?\\\"<>|".contains(*c) && !c.is_control())
+        .take(100)
+        .collect();
+    let cleaned = cleaned.trim().trim_matches('.');
+    let cleaned = if cleaned.is_empty() { "Untitled" } else { cleaned };
+    if Path::new(cleaned).extension().is_some() {
+        cleaned.to_string()
+    } else {
+        format!("{cleaned}.txt")
+    }
+}
+
+fn is_text_file(name: &str) -> bool {
+    matches!(Path::new(name).extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase().as_str(),
+        "txt" | "srt" | "log" | "csv" | "md" | "json" | "xml" | "html" | "css" | "js" | "rs" | "toml" | "ini" | "yaml" | "yml" | "conf" | "cfg")
+}
+
+fn unique_text_name(dir: &Path, requested: &str, current: Option<&str>) -> String {
+    let requested = safe_text_name(requested);
+    if current == Some(requested.as_str()) || !dir.join(&requested).exists() {
+        return requested;
+    }
+    let path = Path::new(&requested);
+    let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or("Untitled");
+    let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("txt");
+    for index in 1_u32.. {
+        let candidate = format!("{stem} ({index}).{ext}");
+        if !dir.join(&candidate).exists() { return candidate; }
+    }
+    unreachable!("a unique name is always found before the u32 range is exhausted")
+}
+
+fn text_documents() -> Vec<TextDocumentRow> {
+    let mut rows = Vec::new();
+    if let Ok(entries) = std::fs::read_dir(text_directory()) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            let Some(name) = path.file_name().and_then(|n| n.to_str()).map(str::to_owned) else { continue };
+            if !is_text_file(&name) { continue; }
+            let Ok(metadata) = entry.metadata() else { continue };
+            if !metadata.is_file() { continue; }
+            let bytes = metadata.len();
+            let size = if bytes < 1024 { format!("{bytes} B") }
+                else if bytes < 1024 * 1024 { format!("{:.1} KB", bytes as f64 / 1024.0) }
+                else { format!("{:.1} MB", bytes as f64 / (1024.0 * 1024.0)) };
+            let kind = Path::new(&name).extension().and_then(|s| s.to_str()).unwrap_or("TEXT").to_ascii_uppercase();
+            rows.push(TextDocumentRow { id: name.clone(), name, detail: format!("{kind} · {size}") });
+        }
+    }
+    rows.sort_by_key(|row| row.name.to_lowercase());
+    rows
+}
+
+fn persist_recovery(state: &TextState) -> Result<(), String> {
+    let dir = text_directory();
+    std::fs::write(recovery_file(), &state.content).map_err(|e| e.to_string())?;
+    std::fs::write(recovery_name_file(), &state.document_name).map_err(|e| e.to_string())?;
+    std::fs::write(recovery_target_file(), state.file_name.as_deref().unwrap_or(""))
+        .map_err(|e| e.to_string())?;
+    let _ = dir;
+    Ok(())
+}
+
+fn discard_recovery() {
+    let _ = std::fs::remove_file(recovery_file());
+    let _ = std::fs::remove_file(recovery_name_file());
+    let _ = std::fs::remove_file(recovery_target_file());
+}
+
+fn clear_recovery_for(name: &str) {
+    let recovery_name = std::fs::read_to_string(recovery_name_file()).unwrap_or_default();
+    let recovery_target = std::fs::read_to_string(recovery_target_file()).unwrap_or_default();
+    if recovery_name == name || recovery_target == name {
+        discard_recovery();
+    }
+}
+
+fn save_text_state(state: &mut TextState) -> Result<PathBuf, String> {
+    let dir = text_directory();
+    let name = unique_text_name(&dir, &state.document_name, state.file_name.as_deref());
+    let path = dir.join(&name);
+    std::fs::write(&path, &state.content).map_err(|e| format!("Could not save {name}: {e}"))?;
+    if let Some(old) = state.file_name.clone() {
+        if old != name {
+            let _ = std::fs::remove_file(dir.join(old));
+        }
+    }
+    state.file_name = Some(name.clone());
+    state.document_name = name.clone();
+    state.dirty = false;
+    state.message = format!("Saved {name}");
+    clear_recovery_for(&name);
+    Ok(path)
+}
+
+fn text_error(error: impl std::fmt::Display) -> String {
+    format!("Text could not complete that action: {error}")
+}
+
+#[derive(uniffi::Object, Default)]
+pub struct Text {
+    state: Mutex<TextState>,
+}
+
+#[uniffi::export]
+impl Text {
+    #[uniffi::constructor]
+    pub fn new() -> Self { Self::default() }
+
+    pub fn view(&self) -> TextVm {
+        let state = self.state.lock().unwrap();
+        let documents = text_documents();
+        let has_recovery = recovery_file().is_file();
+        let recovery_name = std::fs::read_to_string(recovery_name_file())
+            .unwrap_or_else(|_| "Recovered draft".into());
+        let has_active_document = state.file_name.is_some() || state.dirty || !state.content.is_empty();
+        let status = if state.dirty { "UNSAVED CHANGES" }
+            else if state.file_name.is_some() { "SAVED DOCUMENT" }
+            else { "NEW DOCUMENT" };
+        TextVm {
+            theme: theme_flags(current_style_id()),
+            is_empty: documents.is_empty(),
+            documents,
+            document_name: state.document_name.clone(),
+            content: state.content.clone(),
+            status: status.into(),
+            has_active_document,
+            is_dirty: state.dirty,
+            can_save: state.dirty || !state.content.is_empty(),
+            can_export: state.file_name.is_some(),
+            has_recovery,
+            recovery_name,
+            has_message: !state.message.is_empty(),
+            message: state.message.clone(),
+        }
+    }
+
+    pub async fn handle(&self, event: TextEvent) -> TextVm {
+        match event {
+            TextEvent::Refresh => {},
+            TextEvent::NewDocument => {
+                let mut state = self.state.lock().unwrap();
+                if state.dirty { let _ = persist_recovery(&state); }
+                *state = TextState::default();
+                state.message = "Ready for a new document".into();
+            }
+            TextEvent::Open(name) => {
+                let mut state = self.state.lock().unwrap();
+                if state.dirty { let _ = persist_recovery(&state); }
+                let safe_name = safe_text_name(&name);
+                match std::fs::read_to_string(text_directory().join(&safe_name)) {
+                    Ok(content) => {
+                        state.document_name = safe_name.clone();
+                        state.file_name = Some(safe_name.clone());
+                        state.content = content;
+                        state.dirty = false;
+                        state.message = format!("Opened {safe_name}");
+                    }
+                    Err(e) => state.message = text_error(e),
+                }
+            }
+            TextEvent::NameChanged(name) => {
+                let mut state = self.state.lock().unwrap();
+                state.document_name = name;
+                state.dirty = true;
+            }
+            TextEvent::ContentChanged(content) => {
+                let mut state = self.state.lock().unwrap();
+                state.content = content;
+                state.dirty = true;
+                state.message.clear();
+            }
+            TextEvent::AutoSave => {
+                let mut state = self.state.lock().unwrap();
+                if state.dirty {
+                    state.message = match persist_recovery(&state) {
+                        Ok(()) => "Recovery draft updated".into(),
+                        Err(e) => text_error(e),
+                    };
+                }
+            }
+            TextEvent::Save => {
+                let mut state = self.state.lock().unwrap();
+                if let Err(e) = save_text_state(&mut state) { state.message = e; }
+            }
+            TextEvent::RecoverDraft => {
+                let mut state = self.state.lock().unwrap();
+                match std::fs::read_to_string(recovery_file()) {
+                    Ok(content) => {
+                        state.content = content;
+                        state.document_name = std::fs::read_to_string(recovery_name_file())
+                            .unwrap_or_else(|_| "Recovered.txt".into());
+                        let target = std::fs::read_to_string(recovery_target_file()).unwrap_or_default();
+                        state.file_name = if target.is_empty() { None } else { Some(target) };
+                        state.dirty = true;
+                        state.message = "Draft recovered. Save it to keep your changes.".into();
+                    }
+                    Err(e) => state.message = text_error(e),
+                }
+            }
+            TextEvent::DiscardRecovery => {
+                discard_recovery();
+                self.state.lock().unwrap().message = "Recovery draft discarded".into();
+            }
+            TextEvent::Delete(name) => {
+                let safe_name = safe_text_name(&name);
+                let path = text_directory().join(&safe_name);
+                let mut state = self.state.lock().unwrap();
+                match std::fs::remove_file(&path) {
+                    Ok(()) => {
+                        if state.file_name.as_deref() == Some(safe_name.as_str()) {
+                            *state = TextState::default();
+                        }
+                        state.message = format!("Deleted {safe_name}");
+                    }
+                    Err(e) => state.message = text_error(e),
+                }
+            }
+            TextEvent::Import => {
+                match files::pick_many(&["text/*"]).await {
+                    Ok(picked) if picked.is_empty() => self.state.lock().unwrap().message = "No files imported".into(),
+                    Ok(picked) => {
+                        let dir = text_directory();
+                        let mut imported = 0usize;
+                        let mut last_error = None;
+                        for file in picked {
+                            let name = unique_text_name(&dir, &file.name, None);
+                            match std::fs::copy(&file.path, dir.join(&name)) {
+                                Ok(_) => { imported += 1; let _ = std::fs::remove_file(&file.path); }
+                                Err(e) => last_error = Some(format!("{name}: {e}")),
+                            }
+                        }
+                        let mut state = self.state.lock().unwrap();
+                        state.message = match last_error {
+                            Some(e) => format!("Imported {imported} file(s); {e}"),
+                            None => format!("Imported {imported} file(s)"),
+                        };
+                    }
+                    Err(e) => self.state.lock().unwrap().message = text_error(e),
+                }
+            }
+            TextEvent::Export => {
+                let path = {
+                    let mut state = self.state.lock().unwrap();
+                    save_text_state(&mut state)
+                };
+                match path {
+                    Ok(path) => match files::save(path.to_string_lossy().as_ref()).await {
+                        Ok(true) => self.state.lock().unwrap().message = "Exported a copy".into(),
+                        Ok(false) => self.state.lock().unwrap().message = "Export cancelled".into(),
+                        Err(e) => self.state.lock().unwrap().message = text_error(e),
+                    },
+                    Err(e) => self.state.lock().unwrap().message = e,
+                }
+            }
+            TextEvent::Share => {
+                let content = self.state.lock().unwrap().content.clone();
+                match files::share_text(&content).await {
+                    Ok(result) if result.completed => self.state.lock().unwrap().message = "Shared text".into(),
+                    Ok(_) => self.state.lock().unwrap().message = "Share cancelled".into(),
+                    Err(e) => self.state.lock().unwrap().message = text_error(e),
+                }
+            }
+        }
+        self.view()
+    }
+}
+
+#[cfg(test)]
+mod text_tests {
+    use super::*;
+
+    #[test]
+    fn text_names_are_safe_and_get_a_default_extension() {
+        assert_eq!(safe_text_name("  Shopping: milk/bread  "), "Shopping milkbread.txt");
+        assert_eq!(safe_text_name("captions.srt"), "captions.srt");
+        assert_eq!(safe_text_name("   "), "Untitled.txt");
+    }
+
+    #[test]
+    fn supported_plain_text_formats_are_recognised() {
+        for name in ["notes.txt", "captions.srt", "server.log", "data.csv", "settings.toml", "source.rs"] {
+            assert!(is_text_file(name), "{name}");
+        }
+        assert!(!is_text_file("cover.png"));
+        assert!(!is_text_file("movie.mp4"));
     }
 }

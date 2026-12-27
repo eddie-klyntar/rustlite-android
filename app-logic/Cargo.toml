@@ -11,3 +11,4 @@ crate-type = ["lib", "staticlib", "cdylib"]
 [dependencies]
 uniffi = "=0.32.2"
 storage = { package = "realnative-storage", path = "../.realnative/framework/modules/storage" }
+files = { package = "realnative-files", path = "../.realnative/framework/modules/files" }

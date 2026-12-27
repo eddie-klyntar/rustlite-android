@@ -16,8 +16,13 @@
 - [ ] Home, Apps and Settings navigation works.
 - [ ] Every module tile opens its detail page.
 - [ ] Appearance page loads all nine presets.
-- [ ] Selecting a theme immediately updates the interface.
+- [ ] All nine visual directions change page, surface, accent, typography and card geometry.
+- [ ] Each visual direction has a readable Light and Dark variant.
+- [ ] Selecting a theme immediately updates Home, Apps, Settings, module details and Text.
 - [ ] Selected theme survives app restart.
+- [ ] Text can create, edit, save, reopen and delete TXT/SRT/LOG/CSV files.
+- [ ] Text import/export invokes Android's native document picker.
+- [ ] Text recovery draft survives leaving the editor and process recreation after a blur event.
 - [ ] System / Light / Dark choice behaves as expected.
 - [ ] Text remains readable at larger system font scales.
 - [ ] Portrait and landscape layouts remain usable.
