@@ -14,6 +14,7 @@ This branch experiments with [RealNative](https://realnative.dev/), an alpha fra
 - Android UI is generated as native Compose source at build time.
 - Native navigation and platform controls are provided by the generated host app.
 - Local appearance preferences use the Rust storage module.
+- Nine complete visual directions are applied across the app with paired Light/Dark palettes.
 - Kotlin is kept to the Android application entry point and platform-specific adapters.
 
 RealNative is currently alpha; this branch is an architecture experiment and is not yet the production default.
@@ -22,16 +23,16 @@ RealNative is currently alpha; this branch is an architecture experiment and is 
 
 The default appearance is **Bento Minimal**: solid dark surfaces, deliberate typography, compact information hierarchy and a restrained violet accent.
 
-The Appearance Studio offers nine directions:
-1. Classic Frost
-2. Smoked Glass
-3. Aurora Glass
-4. Crystal Glass
-5. Layered Liquid
-6. Bento Minimal
-7. Neo Brutalist
-8. Tactile Soft 3D
-9. Editorial Minimal
+The Appearance Studio offers nine complete visual directions, each with its own palette, typography, card geometry and Light/Dark colours:
+1. Classic Frost — cool, airy blue-grey surfaces and rounded cards
+2. Smoked Glass — graphite layers with muted blue highlights
+3. Aurora Glass — deep navy, violet and arctic-cyan accents
+4. Crystal Glass — pearl surfaces, crisp borders and violet details
+5. Layered Liquid — expressive violet and lilac gradients
+6. Bento Minimal — solid, purposeful surfaces and restrained violet
+7. Neo Brutalist — cream, ink, hard edges and confident orange
+8. Tactile Soft 3D — soft neutral surfaces with gentle depth
+9. Editorial Minimal — warm paper tones and restrained terracotta
 
 The glass-inspired directions use lightweight layered surfaces. Heavy live blur is not required, so older devices remain first-class targets.
 
@@ -50,7 +51,7 @@ GitHub Actions installs Rust, Android SDK/NDK, RealNative CLI and Gradle, then:
 
 1. Generates the native host projects.
 2. Validates the Rust-authored UI.
-3. Builds the Rust Android libraries for ARMv7 and ARM64.
+3. Builds the Rust Android libraries for ARMv7, ARM64, x86 and x86_64.
 4. Assembles the debug APK.
 5. Uploads the APK as a workflow artifact.
 

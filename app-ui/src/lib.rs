@@ -1282,23 +1282,23 @@ pub fn text_content(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
 #[rn::screen(logic = Home)]
 pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
     ui.on_appear(ui.send(HomeEvent::Refresh));
-    if is_frost {
+    if vm.theme.is_frost {
         zstack![vstack![].absolute_fill().background(theme::FROST_PAGE), home_content(vm, ui)]
-    } else if is_smoked {
+    } else if vm.theme.is_smoked {
         zstack![vstack![].absolute_fill().background(theme::SMOKED_PAGE), home_content(vm, ui)]
-    } else if is_aurora {
+    } else if vm.theme.is_aurora {
         zstack![vstack![].absolute_fill().background(theme::AURORA_PAGE), home_content(vm, ui)]
-    } else if is_crystal {
+    } else if vm.theme.is_crystal {
         zstack![vstack![].absolute_fill().background(theme::CRYSTAL_PAGE), home_content(vm, ui)]
-    } else if is_liquid {
+    } else if vm.theme.is_liquid {
         zstack![vstack![].absolute_fill().background(theme::LIQUID_PAGE), home_content(vm, ui)]
-    } else if is_bento {
+    } else if vm.theme.is_bento {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), home_content(vm, ui)]
-    } else if is_brutal {
+    } else if vm.theme.is_brutal {
         zstack![vstack![].absolute_fill().background(theme::BRUTAL_PAGE), home_content(vm, ui)]
-    } else if is_tactile {
+    } else if vm.theme.is_tactile {
         zstack![vstack![].absolute_fill().background(theme::TACTILE_PAGE), home_content(vm, ui)]
-    } else if is_editorial {
+    } else if vm.theme.is_editorial {
         zstack![vstack![].absolute_fill().background(theme::EDITORIAL_PAGE), home_content(vm, ui)]
     } else {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), home_content(vm, ui)]
@@ -1308,23 +1308,23 @@ pub fn home(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
 #[rn::screen(logic = Apps)]
 pub fn apps(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
     ui.on_appear(ui.send(AppsEvent::Refresh));
-    if is_frost {
+    if vm.theme.is_frost {
         zstack![vstack![].absolute_fill().background(theme::FROST_PAGE), apps_content(vm, ui)]
-    } else if is_smoked {
+    } else if vm.theme.is_smoked {
         zstack![vstack![].absolute_fill().background(theme::SMOKED_PAGE), apps_content(vm, ui)]
-    } else if is_aurora {
+    } else if vm.theme.is_aurora {
         zstack![vstack![].absolute_fill().background(theme::AURORA_PAGE), apps_content(vm, ui)]
-    } else if is_crystal {
+    } else if vm.theme.is_crystal {
         zstack![vstack![].absolute_fill().background(theme::CRYSTAL_PAGE), apps_content(vm, ui)]
-    } else if is_liquid {
+    } else if vm.theme.is_liquid {
         zstack![vstack![].absolute_fill().background(theme::LIQUID_PAGE), apps_content(vm, ui)]
-    } else if is_bento {
+    } else if vm.theme.is_bento {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), apps_content(vm, ui)]
-    } else if is_brutal {
+    } else if vm.theme.is_brutal {
         zstack![vstack![].absolute_fill().background(theme::BRUTAL_PAGE), apps_content(vm, ui)]
-    } else if is_tactile {
+    } else if vm.theme.is_tactile {
         zstack![vstack![].absolute_fill().background(theme::TACTILE_PAGE), apps_content(vm, ui)]
-    } else if is_editorial {
+    } else if vm.theme.is_editorial {
         zstack![vstack![].absolute_fill().background(theme::EDITORIAL_PAGE), apps_content(vm, ui)]
     } else {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), apps_content(vm, ui)]
@@ -1335,23 +1335,23 @@ pub fn apps(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
 pub fn module_detail(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
     ui.title(&vm.name);
     ui.on_appear(ui.send(ModuleEvent::Refresh));
-    if is_frost {
+    if vm.theme.is_frost {
         zstack![vstack![].absolute_fill().background(theme::FROST_PAGE), detail_content(vm, ui)]
-    } else if is_smoked {
+    } else if vm.theme.is_smoked {
         zstack![vstack![].absolute_fill().background(theme::SMOKED_PAGE), detail_content(vm, ui)]
-    } else if is_aurora {
+    } else if vm.theme.is_aurora {
         zstack![vstack![].absolute_fill().background(theme::AURORA_PAGE), detail_content(vm, ui)]
-    } else if is_crystal {
+    } else if vm.theme.is_crystal {
         zstack![vstack![].absolute_fill().background(theme::CRYSTAL_PAGE), detail_content(vm, ui)]
-    } else if is_liquid {
+    } else if vm.theme.is_liquid {
         zstack![vstack![].absolute_fill().background(theme::LIQUID_PAGE), detail_content(vm, ui)]
-    } else if is_bento {
+    } else if vm.theme.is_bento {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), detail_content(vm, ui)]
-    } else if is_brutal {
+    } else if vm.theme.is_brutal {
         zstack![vstack![].absolute_fill().background(theme::BRUTAL_PAGE), detail_content(vm, ui)]
-    } else if is_tactile {
+    } else if vm.theme.is_tactile {
         zstack![vstack![].absolute_fill().background(theme::TACTILE_PAGE), detail_content(vm, ui)]
-    } else if is_editorial {
+    } else if vm.theme.is_editorial {
         zstack![vstack![].absolute_fill().background(theme::EDITORIAL_PAGE), detail_content(vm, ui)]
     } else {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), detail_content(vm, ui)]
@@ -1360,23 +1360,23 @@ pub fn module_detail(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
 
 #[rn::screen(logic = Settings)]
 pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
-    if is_frost {
+    if vm.theme.is_frost {
         zstack![vstack![].absolute_fill().background(theme::FROST_PAGE), settings_content(vm, ui)]
-    } else if is_smoked {
+    } else if vm.theme.is_smoked {
         zstack![vstack![].absolute_fill().background(theme::SMOKED_PAGE), settings_content(vm, ui)]
-    } else if is_aurora {
+    } else if vm.theme.is_aurora {
         zstack![vstack![].absolute_fill().background(theme::AURORA_PAGE), settings_content(vm, ui)]
-    } else if is_crystal {
+    } else if vm.theme.is_crystal {
         zstack![vstack![].absolute_fill().background(theme::CRYSTAL_PAGE), settings_content(vm, ui)]
-    } else if is_liquid {
+    } else if vm.theme.is_liquid {
         zstack![vstack![].absolute_fill().background(theme::LIQUID_PAGE), settings_content(vm, ui)]
-    } else if is_bento {
+    } else if vm.theme.is_bento {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), settings_content(vm, ui)]
-    } else if is_brutal {
+    } else if vm.theme.is_brutal {
         zstack![vstack![].absolute_fill().background(theme::BRUTAL_PAGE), settings_content(vm, ui)]
-    } else if is_tactile {
+    } else if vm.theme.is_tactile {
         zstack![vstack![].absolute_fill().background(theme::TACTILE_PAGE), settings_content(vm, ui)]
-    } else if is_editorial {
+    } else if vm.theme.is_editorial {
         zstack![vstack![].absolute_fill().background(theme::EDITORIAL_PAGE), settings_content(vm, ui)]
     } else {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), settings_content(vm, ui)]
@@ -1387,23 +1387,23 @@ pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
 pub fn text_editor(vm: &TextVm, ui: &Ui<TextEvent>) -> View {
     ui.title("Text");
     ui.on_appear(ui.send(TextEvent::Refresh));
-    if is_frost {
+    if vm.theme.is_frost {
         zstack![vstack![].absolute_fill().background(theme::FROST_PAGE), text_content(vm, ui)]
-    } else if is_smoked {
+    } else if vm.theme.is_smoked {
         zstack![vstack![].absolute_fill().background(theme::SMOKED_PAGE), text_content(vm, ui)]
-    } else if is_aurora {
+    } else if vm.theme.is_aurora {
         zstack![vstack![].absolute_fill().background(theme::AURORA_PAGE), text_content(vm, ui)]
-    } else if is_crystal {
+    } else if vm.theme.is_crystal {
         zstack![vstack![].absolute_fill().background(theme::CRYSTAL_PAGE), text_content(vm, ui)]
-    } else if is_liquid {
+    } else if vm.theme.is_liquid {
         zstack![vstack![].absolute_fill().background(theme::LIQUID_PAGE), text_content(vm, ui)]
-    } else if is_bento {
+    } else if vm.theme.is_bento {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), text_content(vm, ui)]
-    } else if is_brutal {
+    } else if vm.theme.is_brutal {
         zstack![vstack![].absolute_fill().background(theme::BRUTAL_PAGE), text_content(vm, ui)]
-    } else if is_tactile {
+    } else if vm.theme.is_tactile {
         zstack![vstack![].absolute_fill().background(theme::TACTILE_PAGE), text_content(vm, ui)]
-    } else if is_editorial {
+    } else if vm.theme.is_editorial {
         zstack![vstack![].absolute_fill().background(theme::EDITORIAL_PAGE), text_content(vm, ui)]
     } else {
         zstack![vstack![].absolute_fill().background(theme::BENTO_PAGE), text_content(vm, ui)]
