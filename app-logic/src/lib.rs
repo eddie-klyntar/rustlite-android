@@ -289,7 +289,7 @@ pub struct ModuleDetailVm {
 }
 
 #[derive(uniffi::Enum, Clone, Copy, Debug)]
-pub enum ModuleEvent { OpenSettings }
+pub enum ModuleEvent { OpenSettings, Refresh }
 
 #[derive(uniffi::Object)]
 pub struct ModuleDetail {

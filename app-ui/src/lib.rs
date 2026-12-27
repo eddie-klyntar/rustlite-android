@@ -358,6 +358,121 @@ pub fn theme_module_card(symbol: Str, name: Str, description: Str, go: Handler,
 }
 
 #[rn::component]
+pub fn theme_app_row(symbol: Str, name: Str, description: Str, go: Handler,
+    is_frost: bool,
+    is_smoked: bool,
+    is_aurora: bool,
+    is_crystal: bool,
+    is_liquid: bool,
+    is_bento: bool,
+    is_brutal: bool,
+    is_tactile: bool,
+    is_editorial: bool
+) -> View {
+    if is_frost {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::FROST_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::FROST_SURFACE)
+                .corner_radius(22.0).border(1.0, theme::FROST_BORDER)
+        ).on_press(go)
+    } else if is_smoked {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::SMOKED_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::SMOKED_SURFACE)
+                .corner_radius(24.0).border(1.0, theme::SMOKED_BORDER)
+        ).on_press(go)
+    } else if is_aurora {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::AURORA_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::AURORA_SURFACE)
+                .corner_radius(24.0).border(1.0, theme::AURORA_BORDER)
+        ).on_press(go)
+    } else if is_crystal {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::CRYSTAL_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::CRYSTAL_SURFACE)
+                .corner_radius(26.0).border(1.0, theme::CRYSTAL_BORDER)
+        ).on_press(go)
+    } else if is_liquid {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::LIQUID_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::LIQUID_SURFACE)
+                .corner_radius(28.0).border(1.0, theme::LIQUID_BORDER)
+        ).on_press(go)
+    } else if is_bento {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::BENTO_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::BENTO_SURFACE)
+                .corner_radius(18.0).border(1.0, theme::BENTO_BORDER)
+        ).on_press(go)
+    } else if is_brutal {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::BRUTAL_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::BRUTAL_SURFACE)
+                .corner_radius(6.0).border(2.0, theme::BRUTAL_BORDER)
+        ).on_press(go)
+    } else if is_tactile {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::TACTILE_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::TACTILE_SURFACE)
+                .corner_radius(24.0).border(1.0, theme::TACTILE_BORDER)
+        ).on_press(go)
+    } else if is_editorial {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::EDITORIAL_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::EDITORIAL_SURFACE)
+                .corner_radius(8.0).border(1.0, theme::EDITORIAL_BORDER)
+        ).on_press(go)
+    } else {
+        pressable(
+            hstack![
+                vstack![theme_accent(symbol, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].justify(Justify::Center).align(Align::Center)
+                    .width(44.0).height(44.0).background(theme::BENTO_SURFACE_ALT).corner_radius(12.0),
+                vstack![theme_heading(name, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial), theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial)].gap(4.0).flex(1.0),
+                theme_accent("›", is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
+            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::BENTO_SURFACE)
+                .corner_radius(18.0).border(1.0, theme::BENTO_BORDER)
+        ).on_press(go)
+    }
+}
+
+#[rn::component]
 pub fn theme_hero_card(eyebrow: Str, title: Str, caption: Str,
     is_frost: bool,
     is_smoked: bool,
@@ -648,7 +763,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::FROST_SURFACE).corner_radius(22.0).border(1.0, if selected { theme::FROST_ACCENT } else { theme::FROST_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::FROST_SURFACE).corner_radius(22.0).border(1.0, theme::FROST_BORDER)
         )
     } else if is_smoked {
         pressable(
@@ -659,7 +774,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::SMOKED_SURFACE).corner_radius(24.0).border(1.0, if selected { theme::SMOKED_ACCENT } else { theme::SMOKED_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::SMOKED_SURFACE).corner_radius(24.0).border(1.0, theme::SMOKED_BORDER)
         )
     } else if is_aurora {
         pressable(
@@ -670,7 +785,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::AURORA_SURFACE).corner_radius(24.0).border(1.0, if selected { theme::AURORA_ACCENT } else { theme::AURORA_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::AURORA_SURFACE).corner_radius(24.0).border(1.0, theme::AURORA_BORDER)
         )
     } else if is_crystal {
         pressable(
@@ -681,7 +796,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::CRYSTAL_SURFACE).corner_radius(26.0).border(1.0, if selected { theme::CRYSTAL_ACCENT } else { theme::CRYSTAL_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::CRYSTAL_SURFACE).corner_radius(26.0).border(1.0, theme::CRYSTAL_BORDER)
         )
     } else if is_liquid {
         pressable(
@@ -692,7 +807,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::LIQUID_SURFACE).corner_radius(28.0).border(1.0, if selected { theme::LIQUID_ACCENT } else { theme::LIQUID_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::LIQUID_SURFACE).corner_radius(28.0).border(1.0, theme::LIQUID_BORDER)
         )
     } else if is_bento {
         pressable(
@@ -703,7 +818,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::BENTO_SURFACE).corner_radius(18.0).border(1.0, if selected { theme::BENTO_ACCENT } else { theme::BENTO_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::BENTO_SURFACE).corner_radius(18.0).border(1.0, theme::BENTO_BORDER)
         )
     } else if is_brutal {
         pressable(
@@ -714,7 +829,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::BRUTAL_SURFACE).corner_radius(6.0).border(2.0, if selected { theme::BRUTAL_ACCENT } else { theme::BRUTAL_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::BRUTAL_SURFACE).corner_radius(6.0).border(2.0, theme::BRUTAL_BORDER)
         )
     } else if is_tactile {
         pressable(
@@ -725,7 +840,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::TACTILE_SURFACE).corner_radius(24.0).border(1.0, if selected { theme::TACTILE_ACCENT } else { theme::TACTILE_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::TACTILE_SURFACE).corner_radius(24.0).border(1.0, theme::TACTILE_BORDER)
         )
     } else if is_editorial {
         pressable(
@@ -736,7 +851,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::EDITORIAL_SURFACE).corner_radius(8.0).border(1.0, if selected { theme::EDITORIAL_ACCENT } else { theme::EDITORIAL_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::EDITORIAL_SURFACE).corner_radius(8.0).border(1.0, theme::EDITORIAL_BORDER)
         )
     } else {
         pressable(
@@ -747,7 +862,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 ].align(Align::Center),
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
-            ].gap(10.0).padding(15.0).background(theme::BENTO_SURFACE).corner_radius(18.0).border(1.0, if selected { theme::BENTO_ACCENT } else { theme::BENTO_BORDER })
+            ].gap(10.0).padding(15.0).background(theme::BENTO_SURFACE).corner_radius(18.0).border(1.0, theme::BENTO_BORDER)
         )
     }
 }
@@ -995,13 +1110,7 @@ pub fn home_content(vm: &HomeVm, ui: &Ui<HomeEvent>) -> View {
 #[rn::fragment]
 pub fn apps_content(vm: &HomeVm, ui: &Ui<AppsEvent>) -> View {
     list(&vm.modules, |item| {
-        pressable(
-            hstack![
-                vstack![theme_accent(&item.symbol, vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial)].justify(Justify::Center).align(Align::Center).width(44.0).height(44.0).background(theme::BENTO_SURFACE_ALT).corner_radius(12.0),
-                vstack![theme_heading(&item.name, vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial), theme_text(&item.description, true, vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial)].gap(4.0).flex(1.0),
-                theme_accent("›", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
-            ].gap(12.0).align(Align::Center).padding(14.0).background(theme::BENTO_SURFACE).corner_radius(theme::CARD_RADIUS)
-        ).on_press(ui.push_with(module_detail, &item.id))
+        theme_app_row(&item.symbol, &item.name, &item.description, ui.push_with(module_detail, &item.id), vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial)
     })
     .content_padding(18.0)
     .separator(vstack![].height(10.0))
