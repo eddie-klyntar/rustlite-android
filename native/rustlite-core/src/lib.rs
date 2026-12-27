@@ -132,6 +132,11 @@ const THEMES: [Theme; 9] = [
         border: "D8D2E3",
         mode: "bento",
         radius: 22,
+        font_style: "modern-sans",
+        card_style: "bento-tile",
+        layout_style: "modular",
+        icon_style: "filled-grid",
+        motion_style: "spring",
     },
     Theme {
         id: "neo-brutalist",
