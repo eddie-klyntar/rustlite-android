@@ -1,20 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application
-        android:name=".App"
-        android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher"
-        android:label="RustLite"
-        android:supportsRtl="true"
+    <application android:name=".App" android:allowBackup="true"
+        android:icon="@drawable/rustlite_icon_bento" android:roundIcon="@drawable/rustlite_icon_bento"
+        android:label="RustLite" android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+        <activity android:name=".MainActivity" android:exported="true" />
+        <activity-alias android:name=".IconClassicFrost" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/rustlite_icon_frost" android:label="RustLite"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+        <activity-alias android:name=".IconSmokedGlass" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/rustlite_icon_smoked" android:label="RustLite"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+        <activity-alias android:name=".IconAuroraGlass" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/rustlite_icon_aurora" android:label="RustLite"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+        <activity-alias android:name=".IconCrystalGlass" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/rustlite_icon_crystal" android:label="RustLite"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+        <activity-alias android:name=".IconLayeredLiquid" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/rustlite_icon_liquid" android:label="RustLite"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+        <activity-alias android:name=".IconBentoMinimal" android:targetActivity=".MainActivity" android:enabled="true" android:exported="true" android:icon="@drawable/rustlite_icon_bento" android:label="RustLite"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+        <activity-alias android:name=".IconNeoBrutalist" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/rustlite_icon_brutal" android:label="RustLite"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+        <activity-alias android:name=".IconTactileSoft3D" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/rustlite_icon_tactile" android:label="RustLite"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
+        <activity-alias android:name=".IconEditorialMinimal" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@drawable/rustlite_icon_editorial" android:label="RustLite"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>
     </application>
 </manifest>
