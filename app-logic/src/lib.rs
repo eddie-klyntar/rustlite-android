@@ -7,7 +7,9 @@ use storage;
 uniffi::setup_scaffolding!();
 
 const STYLE_KEY: &str = "appearance.style";
+const ICON_KEY: &str = "appearance.icon";
 const DEFAULT_STYLE: i32 = 5;
+const DEFAULT_ICON: i32 = 5;
 
 #[derive(uniffi::Record, Clone, Debug)]
 pub struct ThemeFlags {
@@ -135,6 +137,48 @@ fn store_style_id(id: i32) {
     }
 }
 
+fn icon_slug(id: i32) -> &'static str {
+    match id {
+        0 => "frost",
+        1 => "smoked",
+        2 => "aurora",
+        3 => "crystal",
+        4 => "liquid",
+        6 => "brutal",
+        7 => "tactile",
+        8 => "editorial",
+        _ => "bento",
+    }
+}
+
+fn current_icon_id() -> i32 {
+    storage::kv()
+        .ok()
+        .and_then(|kv| kv.get::<i32>(ICON_KEY))
+        .or_else(|| {
+            storage::app_paths().ok().and_then(|paths| {
+                std::fs::read_to_string(PathBuf::from(paths.data_dir()).join("icon-selection"))
+                    .ok()
+                    .and_then(|value| value.trim().parse::<i32>().ok())
+            })
+        })
+        .filter(|id| (0..=8).contains(id))
+        .unwrap_or(DEFAULT_ICON)
+}
+
+fn store_icon_id(id: i32) {
+    if !(0..=8).contains(&id) { return; }
+    if let Ok(kv) = storage::kv() {
+        let _ = kv.set(ICON_KEY, &id);
+    }
+    if let Ok(paths) = storage::app_paths() {
+        let data_dir = PathBuf::from(paths.data_dir());
+        let _ = std::fs::create_dir_all(&data_dir);
+        // MainActivity watches this small file and switches the enabled launcher alias.
+        let _ = std::fs::write(data_dir.join("icon-selection"), id.to_string());
+    }
+}
+
 #[derive(uniffi::Record, Clone, Debug)]
 pub struct ModuleRow {
     pub id: String,
@@ -146,12 +190,12 @@ pub struct ModuleRow {
 
 fn modules() -> Vec<ModuleRow> {
     vec![
-        ModuleRow { id: "files".into(), name: "Files".into(), symbol: "01".into(), description: "Storage, archives and file operations".into(), accent_color: 0xF2B96E },
-        ModuleRow { id: "text".into(), name: "Text".into(), symbol: "02".into(), description: "Notes, plain text and documents".into(), accent_color: 0x8EB6FF },
-        ModuleRow { id: "fetch".into(), name: "Fetch".into(), symbol: "03".into(), description: "Downloads, queues and scheduling".into(), accent_color: 0xB89AFF },
-        ModuleRow { id: "audio".into(), name: "Audio".into(), symbol: "04".into(), description: "Offline music and playlists".into(), accent_color: 0xF18CB8 },
-        ModuleRow { id: "reader".into(), name: "Reader".into(), symbol: "05".into(), description: "PDFs, ebooks and reading".into(), accent_color: 0xE9A47C },
-        ModuleRow { id: "tools".into(), name: "Tools".into(), symbol: "06".into(), description: "Small utilities for everyday work".into(), accent_color: 0x77CBB8 },
+        ModuleRow { id: "files".into(), name: "Files".into(), symbol: "▤".into(), description: "Storage, archives and file operations".into(), accent_color: 0xF2B96E },
+        ModuleRow { id: "text".into(), name: "Text".into(), symbol: "✎".into(), description: "Notes, plain text and documents".into(), accent_color: 0x8EB6FF },
+        ModuleRow { id: "fetch".into(), name: "Fetch".into(), symbol: "↓".into(), description: "Downloads, queues and scheduling".into(), accent_color: 0xB89AFF },
+        ModuleRow { id: "audio".into(), name: "Audio".into(), symbol: "♫".into(), description: "Offline music and playlists".into(), accent_color: 0xF18CB8 },
+        ModuleRow { id: "reader".into(), name: "Reader".into(), symbol: "▥".into(), description: "PDFs, ebooks and reading".into(), accent_color: 0xE9A47C },
+        ModuleRow { id: "tools".into(), name: "Tools".into(), symbol: "✣".into(), description: "Small utilities for everyday work".into(), accent_color: 0x77CBB8 },
     ]
 }
 
@@ -350,10 +394,40 @@ pub struct ThemeChoiceVm {
 }
 
 #[derive(uniffi::Record, Clone, Debug)]
+pub struct IconChoiceVm {
+    pub id: i32,
+    pub name: String,
+    pub glyph: String,
+    pub selected: bool,
+}
+
+fn icon_choices(selected: i32) -> Vec<IconChoiceVm> {
+    let options = [
+        ("Classic Frost", "❖"),
+        ("Smoked Glass", "◈"),
+        ("Aurora Glass", "✧"),
+        ("Crystal Glass", "◇"),
+        ("Layered Liquid", "◉"),
+        ("Bento Minimal", "▦"),
+        ("Neo Brutalist", "▣"),
+        ("Tactile Soft 3D", "●"),
+        ("Editorial Minimal", "R"),
+    ];
+    options.iter().enumerate().map(|(id, (name, glyph))| IconChoiceVm {
+        id: id as i32,
+        name: (*name).into(),
+        glyph: (*glyph).into(),
+        selected: selected == id as i32,
+    }).collect()
+}
+
+#[derive(uniffi::Record, Clone, Debug)]
 pub struct SettingsVm {
     pub theme: ThemeFlags,
     pub styles: Vec<ThemeChoiceVm>,
+    pub icons: Vec<IconChoiceVm>,
     pub current_style: String,
+    pub current_icon: String,
     pub page_color: u32,
     pub surface_color: u32,
     pub accent_color: u32,
@@ -367,6 +441,11 @@ pub struct SettingsVm {
 fn settings_vm() -> SettingsVm {
     let selected = current_style_id();
     let current = palette_for(selected);
+    let selected_icon = current_icon_id();
+    let icons = icon_choices(selected_icon);
+    let current_icon = icons.iter().find(|icon| icon.selected)
+        .map(|icon| icon.name.clone())
+        .unwrap_or_else(|| "Bento Minimal".into());
     let styles = (0..=8).map(|id| {
         let p = palette_for(id);
         ThemeChoiceVm {
@@ -392,7 +471,9 @@ fn settings_vm() -> SettingsVm {
     SettingsVm {
         theme: theme_flags(selected),
         styles,
+        icons,
         current_style: current.name.into(),
+        current_icon,
         page_color: current.page,
         surface_color: current.surface,
         accent_color: current.accent,
@@ -407,6 +488,7 @@ fn settings_vm() -> SettingsVm {
 #[derive(uniffi::Enum, Clone, Copy, Debug)]
 pub enum SettingsEvent {
     ChooseStyle(i32),
+    ChooseIcon(i32),
     ResetStyle,
 }
 
@@ -422,6 +504,7 @@ impl Settings {
     pub fn handle(&self, event: SettingsEvent) -> SettingsVm {
         match event {
             SettingsEvent::ChooseStyle(id) if (0..=8).contains(&id) => store_style_id(id),
+            SettingsEvent::ChooseIcon(id) if (0..=8).contains(&id) => store_icon_id(id),
             SettingsEvent::ResetStyle => store_style_id(DEFAULT_STYLE),
             _ => {},
         }
@@ -439,6 +522,15 @@ mod tests {
         assert_eq!(names.len(), 9);
         assert_eq!(names.iter().collect::<std::collections::HashSet<_>>().len(), 9);
         assert_eq!(palette_for(DEFAULT_STYLE).name, "Bento Minimal");
+    }
+
+    #[test]
+    fn launcher_icon_catalogue_has_nine_unique_choices() {
+        let entries = icon_choices(DEFAULT_ICON);
+        assert_eq!(entries.len(), 9);
+        assert_eq!(entries.iter().map(|entry| entry.name.as_str()).collect::<std::collections::HashSet<_>>().len(), 9);
+        assert_eq!(entries.iter().filter(|entry| entry.selected).count(), 1);
+        assert_eq!(entries[DEFAULT_ICON as usize].name, "Bento Minimal");
     }
 
     #[test]
