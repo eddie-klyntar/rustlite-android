@@ -338,7 +338,6 @@ mod tests {
         }
     }
 
-
     #[test]
     fn all_nine_themes_have_distinct_visual_language_tokens() {
         assert_eq!(THEMES.len(), 9);
@@ -355,6 +354,22 @@ mod tests {
                     || other.motion_style == theme.motion_style
             }));
         }
+    }
+
+
+    #[test]
+    fn native_catalogs_use_real_newline_record_separators() {
+        let theme_catalog = THEMES
+            .iter()
+            .map(|theme| format!("{}|{}|{}", theme.id, theme.name, theme.description))
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert_eq!(theme_catalog.lines().count(), 9);
+        assert!(!theme_catalog.contains("\\n"));
+
+        let module_catalog = MODULES.join("\n");
+        assert_eq!(module_catalog.lines().count(), 6);
+        assert!(!module_catalog.contains("\\n"));
     }
 
     #[test]
