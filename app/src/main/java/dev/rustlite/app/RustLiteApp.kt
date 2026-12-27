@@ -198,7 +198,7 @@ internal fun RustLiteApp(activity: MainActivity) {
                             slideInHorizontally(animationSpec = tween(360), initialOffsetX = { it / 12 })) togetherWith
                             (fadeOut(animationSpec = tween(220)) +
                                 slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { -it / 18 }))
-                        "spring-soft", "soft-float" -> (fadeIn(animationSpec = tween(260)) +
+                        "spring", "spring-soft", "soft-float" -> (fadeIn(animationSpec = tween(260)) +
                             slideInVertically(animationSpec = tween(260), initialOffsetY = { it / 18 })) togetherWith
                             (fadeOut(animationSpec = tween(180)) +
                                 slideOutVertically(animationSpec = tween(180), targetOffsetY = { -it / 24 }))
@@ -1130,7 +1130,8 @@ private fun ChoiceChip(
             .clip(RoundedCornerShape(11.dp))
             .background(if (selected) palette.accent else palette.raised)
             .border(1.dp, if (selected) palette.accent else palette.border, RoundedCornerShape(11.dp))
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick)
+            .semantics { contentDescription = label; role = Role.Button },
         contentAlignment = Alignment.Center
     ) {
         Text(
