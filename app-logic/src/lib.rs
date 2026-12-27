@@ -240,9 +240,9 @@ fn module_copy(id: &str) -> (&'static str, &'static str, &'static str, Vec<Featu
             feature("archives", "Work with archives", "Create and extract common archive formats."),
         ]),
         "text" => ("Text", "A quiet, fast space for writing and working with plain text.", "WRITING & DOCUMENTS", vec![
-            feature("edit", "Plain-text editing", "Open and save TXT, Markdown, LOG and CSV files."),
-            feature("find", "Find and replace", "Search documents and move through matches."),
-            feature("recovery", "Autosave and recovery", "Protect drafts from accidental loss."),
+            feature("edit", "Plain-text editing", "Create, open and save TXT, SRT, LOG, CSV, Markdown, JSON and source text files."),
+            feature("import", "Import and export", "Import local text files and export copies through Android document pickers."),
+            feature("recovery", "Draft recovery", "Recover unsaved edits saved when the editor loses focus or the app is left."),
         ]),
         "fetch" => ("Fetch", "A focused download manager with dependable queues.", "NETWORK & DOWNLOADS", vec![
             feature("queue", "Download queues", "Pause, resume, retry and organise downloads."),
@@ -312,7 +312,7 @@ impl ModuleDetail {
             name: name.into(),
             description: description.into(),
             category: category.into(),
-            status: "PLANNED · NOT IMPLEMENTED YET".into(),
+            status: if self.id == "text" { "AVAILABLE · TEXT WORKSPACE".into() } else { "PLANNED · NOT IMPLEMENTED YET".into() },
             features,
             page_color: p.page,
             surface_color: p.surface,

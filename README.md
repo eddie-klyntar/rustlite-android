@@ -57,7 +57,7 @@ GitHub Actions installs Rust, Android SDK/NDK, RealNative CLI and Gradle, then:
 
 ## Current scope
 
-The dashboard, module navigation, module detail pages, system colour-scheme selection and local preset persistence are functional. Appearance Studio displays nine named palette previews and remembers the selected preset. The global screen palette currently uses the Bento base with System/Light/Dark variants; applying all nine distinct palettes throughout every screen is a follow-up task because RealNative screen colour slots currently require static theme tokens. The Files, Text, Fetch, Audio, Reader and Tools modules are product entries with planned capabilities; their actual engines will be developed separately.
+The dashboard, module navigation, module detail pages, system colour-scheme selection and local preset persistence are functional. All nine visual directions apply across Home, Apps, module details, Settings and Text through static palette tokens selected by Rust view-model flags. Every direction has separate Light and Dark values, typography, surface colours, accents and card geometry. Text is the first usable product module: it creates, opens, edits, saves and deletes local plain-text files; imports and exports through native Android document pickers; shares text; and keeps recoverable drafts when the editor loses focus. Files, Fetch, Audio, Reader and Tools remain separate product milestones.
 
 ## Status
 
