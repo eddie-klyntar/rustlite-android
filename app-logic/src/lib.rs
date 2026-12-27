@@ -11,28 +11,28 @@ const DEFAULT_STYLE: i32 = 5;
 
 #[derive(uniffi::Record, Clone, Debug)]
 pub struct ThemeFlags {
-    pub is_classic_frost: bool,
-    pub is_smoked_glass: bool,
-    pub is_aurora_glass: bool,
-    pub is_crystal_glass: bool,
-    pub is_layered_liquid: bool,
-    pub is_bento_minimal: bool,
-    pub is_neo_brutalist: bool,
-    pub is_tactile_soft_3d: bool,
-    pub is_editorial_minimal: bool,
+    pub is_frost: bool,
+    pub is_smoked: bool,
+    pub is_aurora: bool,
+    pub is_crystal: bool,
+    pub is_liquid: bool,
+    pub is_bento: bool,
+    pub is_brutal: bool,
+    pub is_tactile: bool,
+    pub is_editorial: bool,
 }
 
 fn theme_flags(id: i32) -> ThemeFlags {
     ThemeFlags {
-        is_classic_frost: id == 0,
-        is_smoked_glass: id == 1,
-        is_aurora_glass: id == 2,
-        is_crystal_glass: id == 3,
-        is_layered_liquid: id == 4,
-        is_bento_minimal: id == 5,
-        is_neo_brutalist: id == 6,
-        is_tactile_soft_3d: id == 7,
-        is_editorial_minimal: id == 8,
+        is_frost: id == 0,
+        is_smoked: id == 1,
+        is_aurora: id == 2,
+        is_crystal: id == 3,
+        is_liquid: id == 4,
+        is_bento: id == 5,
+        is_brutal: id == 6,
+        is_tactile: id == 7,
+        is_editorial: id == 8,
     }
 }
 

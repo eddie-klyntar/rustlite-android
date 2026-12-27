@@ -160,7 +160,11 @@ pub fn settings(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
                                 theme_accent(&style.group, vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
                                 theme_heading(&style.name, vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
                             ].gap(4.0).flex(1.0),
-                            theme_accent(if style.selected { "ACTIVE" } else { "APPLY" }, vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
+                            if style.selected {
+                                theme_accent("ACTIVE", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial)
+                            } else {
+                                theme_accent("APPLY", vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial)
+                            },
                         ].align(Align::Center),
                         theme_text(&style.description, true, vm.theme.is_frost, vm.theme.is_smoked, vm.theme.is_aurora, vm.theme.is_crystal, vm.theme.is_liquid, vm.theme.is_bento, vm.theme.is_brutal, vm.theme.is_tactile, vm.theme.is_editorial),
                         theme_preview(
