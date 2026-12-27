@@ -356,7 +356,6 @@ mod tests {
         }
     }
 
-
     #[test]
     fn native_catalogs_use_real_newline_record_separators() {
         let theme_catalog = THEMES
