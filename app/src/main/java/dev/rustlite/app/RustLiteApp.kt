@@ -14,6 +14,8 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.Image
@@ -119,7 +121,7 @@ internal fun RustLiteApp(activity: MainActivity) {
         RustBridge.deviceProfile(lowRam, memoryClass)
     }
     val reduceEffects = lowRam || performance == "saver"
-    val motionEnabled = !reduceMotion && !lowRam
+    val motionEnabled = !reduceMotion && !lowRam && performance != "saver"
     val selectedModule = modules.firstOrNull { it.id == selectedModuleId } ?: modules.first()
 
     fun selectLauncherIcon(id: String) {
@@ -423,7 +425,7 @@ private fun HomeScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        verticalArrangement = Arrangement.spacedBy(when (palette.layoutStyle) { "compact" -> 14.dp; "editorial" -> 22.dp; "depth" -> 20.dp; else -> 17.dp })
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text(
@@ -500,7 +502,7 @@ private fun HomeScreen(
                 }
                 SwatchStrip(palette)
                 Spacer(Modifier.width(8.dp))
-                GlyphIcon("chevron", palette.accent, Modifier.size(17.dp))
+                GlyphIcon("chevron", palette.accent, Modifier.size(17.dp), palette.iconStyle)
             }
         }
 
@@ -560,12 +562,12 @@ private fun ModuleGrid(
     onOpenModule: (String) -> Unit
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val columns = if (maxWidth < 350.dp) 1 else 2
-        Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
+        val columns = if (maxWidth < 350.dp || palette.layoutStyle == "editorial") 1 else 2
+        Column(verticalArrangement = Arrangement.spacedBy(when (palette.layoutStyle) { "compact" -> 8.dp; "depth" -> 14.dp; "editorial" -> 17.dp; else -> 11.dp })) {
             modules.chunked(columns).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(11.dp)
+                    horizontalArrangement = Arrangement.spacedBy(if (palette.layoutStyle == "compact") 8.dp else 11.dp)
                 ) {
                     row.forEach { module ->
                         ModuleCard(
@@ -595,9 +597,9 @@ private fun ModuleCard(
         palette = palette,
         reduceEffects = reduceEffects,
         modifier = modifier
-            .height(100.dp)
+            .height(when (palette.layoutStyle) { "compact" -> 88.dp; "editorial" -> 116.dp; else -> 100.dp })
             .clickable(onClick = onClick)
-            .semantics { contentDescription = "Open " + module.name },
+            .semantics { contentDescription = "Open " + module.name; role = Role.Button },
         contentPadding = 13.dp
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -608,7 +610,7 @@ private fun ModuleCard(
                     .background(palette.accent.copy(alpha = if (palette.mode == "brutal") 0.16f else 0.13f)),
                 contentAlignment = Alignment.Center
             ) {
-                GlyphIcon(module.glyph, palette.accent, Modifier.size(23.dp))
+                GlyphIcon(module.glyph, palette.accent, Modifier.size(23.dp), palette.iconStyle)
             }
             Column(
                 modifier = Modifier
@@ -619,7 +621,7 @@ private fun ModuleCard(
                 Text(module.name, color = palette.text, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 Text(module.tagline, color = palette.muted, fontSize = 10.sp, lineHeight = 13.sp, maxLines = 2)
             }
-            GlyphIcon("chevron", palette.muted, Modifier.size(16.dp))
+            GlyphIcon("chevron", palette.muted, Modifier.size(16.dp), palette.iconStyle)
         }
     }
 }
@@ -651,7 +653,7 @@ private fun ModuleScreen(palette: RustTheme, module: AppModule, reduceEffects: B
                         .background(palette.accent.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center
                 ) {
-                    GlyphIcon(module.glyph, palette.accent, Modifier.size(31.dp))
+                    GlyphIcon(module.glyph, palette.accent, Modifier.size(31.dp), palette.iconStyle)
                 }
                 Column(Modifier.padding(start = 14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text(module.name.uppercase(), color = palette.text, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.5.sp)
@@ -681,7 +683,7 @@ private fun ModuleScreen(palette: RustTheme, module: AppModule, reduceEffects: B
                         fontSize = 12.sp,
                         modifier = Modifier.weight(1f).padding(start = 12.dp)
                     )
-                    GlyphIcon("check", palette.accent.copy(alpha = 0.8f), Modifier.size(15.dp))
+                    GlyphIcon("check", palette.accent.copy(alpha = 0.8f), Modifier.size(15.dp), palette.iconStyle)
                 }
                 if (index != features.lastIndex) {
                     Box(Modifier.fillMaxWidth().height(1.dp).background(palette.border.copy(alpha = 0.45f)))
@@ -731,12 +733,12 @@ private fun SettingsScreen(
             16.dp
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                GlyphIcon("palette", palette.accent, Modifier.size(25.dp))
+                GlyphIcon("palette", palette.accent, Modifier.size(25.dp), palette.iconStyle)
                 Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Appearance", color = palette.text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     Text("Nine themes · current: " + palette.name, color = palette.muted, fontSize = 10.sp)
                 }
-                GlyphIcon("chevron", palette.muted, Modifier.size(17.dp))
+                GlyphIcon("chevron", palette.muted, Modifier.size(17.dp), palette.iconStyle)
             }
         }
 
@@ -797,7 +799,7 @@ private fun SettingsScreen(
                     Text("About RustLite", color = palette.text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     Text("Version, engine status and project details.", color = palette.muted, fontSize = 10.sp)
                 }
-                GlyphIcon("chevron", palette.muted, Modifier.size(17.dp))
+                GlyphIcon("chevron", palette.muted, Modifier.size(17.dp), palette.iconStyle)
             }
         }
     }
@@ -901,7 +903,8 @@ private fun ThemeChoice(
     PanelCard(
         swatch,
         reduceEffects,
-        modifier.clickable(onClick = onClick),
+        modifier.clickable(onClick = onClick)
+            .semantics { contentDescription = theme.name; role = Role.Button },
         12.dp
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -910,7 +913,7 @@ private fun ThemeChoice(
                 Text(theme.description, color = swatch.muted, fontSize = 9.sp, lineHeight = 12.sp, maxLines = 2)
             }
             if (selected) {
-                GlyphIcon("check", swatch.accent, Modifier.size(18.dp))
+                GlyphIcon("check", swatch.accent, Modifier.size(18.dp), swatch.iconStyle)
             }
         }
         Spacer(Modifier.height(9.dp))
@@ -951,7 +954,8 @@ private fun LauncherIconChoice(
     PanelCard(
         palette,
         reduceEffects,
-        modifier.clickable(onClick = onClick),
+        modifier.clickable(onClick = onClick)
+            .semantics { contentDescription = "Set launcher icon to " + theme.name; role = Role.Button },
         9.dp
     ) {
         Box(
@@ -1073,8 +1077,19 @@ private fun ToggleSetting(
     palette: RustTheme,
     onToggle: (Boolean) -> Unit
 ) {
+    val knobOffset by animateDpAsState(
+        targetValue = if (checked) 19.dp else 0.dp,
+        animationSpec = tween(180),
+        label = "toggle-position"
+    )
+    val trackColor by animateColorAsState(
+        targetValue = if (checked) palette.accent else palette.raised,
+        animationSpec = tween(180),
+        label = "toggle-track"
+    )
     Row(
-        modifier = Modifier.fillMaxWidth().clickable { onToggle(!checked) },
+        modifier = Modifier.fillMaxWidth().clickable { onToggle(!checked) }
+            .semantics { contentDescription = title; role = Role.Button },
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1085,12 +1100,18 @@ private fun ToggleSetting(
             Modifier
                 .size(46.dp, 27.dp)
                 .clip(CircleShape)
-                .background(if (checked) palette.accent else palette.raised)
+                .background(trackColor)
                 .border(1.dp, palette.border, CircleShape)
                 .padding(horizontal = 3.dp),
-            contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
+            contentAlignment = Alignment.CenterStart
         ) {
-            Box(Modifier.size(20.dp).clip(CircleShape).background(if (checked) palette.background else palette.muted))
+            Box(
+                Modifier
+                    .size(20.dp)
+                    .offset(x = knobOffset)
+                    .clip(CircleShape)
+                    .background(if (checked) palette.background else palette.muted)
+            )
         }
     }
 }
@@ -1127,9 +1148,14 @@ private fun BottomNavigation(
     palette: RustTheme,
     onNavigate: (AppRoute) -> Unit
 ) {
-    val shape = CircleShape
-    val isEditorial = palette.mode == "editorial"
-    val isBrutal = palette.mode == "brutal"
+    val shape = when (palette.layoutStyle) {
+        "grid" -> RoundedCornerShape(9.dp)
+        "editorial" -> RoundedCornerShape(5.dp)
+        "precise" -> RoundedCornerShape(15.dp)
+        else -> CircleShape
+    }
+    val isEditorial = palette.layoutStyle == "editorial"
+    val isBrutal = palette.layoutStyle == "grid"
     val navFill = when (palette.mode) {
         "bento" -> palette.surface
         "brutal" -> palette.raised
@@ -1182,16 +1208,32 @@ private fun NavItem(
     editorial: Boolean = false,
     onClick: () -> Unit
 ) {
+    val indicatorColor by animateColorAsState(
+        targetValue = if (selected) palette.accent.copy(alpha = if (editorial) 0.19f else 0.16f) else Color.Transparent,
+        animationSpec = tween(180),
+        label = "nav-indicator"
+    )
+    val iconSize by animateDpAsState(
+        targetValue = if (selected) 19.dp else 16.dp,
+        animationSpec = tween(180),
+        label = "nav-icon-size"
+    )
+    val itemShape = when (palette.layoutStyle) {
+        "grid" -> RoundedCornerShape(5.dp)
+        "editorial" -> RoundedCornerShape(3.dp)
+        else -> CircleShape
+    }
     Column(
         modifier = modifier
-            .clip(CircleShape)
-            .background(if (selected) palette.accent.copy(alpha = if (editorial) 0.18f else 0.16f) else Color.Transparent)
+            .clip(itemShape)
+            .background(indicatorColor)
             .clickable(onClick = onClick)
+            .semantics { contentDescription = label; role = Role.Button }
             .padding(vertical = 5.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        GlyphIcon(icon, if (selected) palette.accent else palette.muted, Modifier.size(17.dp))
+        GlyphIcon(icon, if (selected) palette.accent else palette.muted, Modifier.size(iconSize), palette.iconStyle)
         Text(
             label,
             color = if (selected) palette.accent else palette.muted,
@@ -1213,10 +1255,11 @@ private fun RoundIconButton(
             .clip(CircleShape)
             .background(palette.surface)
             .border(1.dp, palette.border.copy(alpha = 0.75f), CircleShape)
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick)
+            .semantics { contentDescription = if (icon == "back") "Back" else "Settings"; role = Role.Button },
         contentAlignment = Alignment.Center
     ) {
-        GlyphIcon(icon, palette.text, Modifier.size(19.dp))
+        GlyphIcon(icon, palette.text, Modifier.size(19.dp), palette.iconStyle)
     }
 }
 
