@@ -12,15 +12,20 @@ This release replaces the starter-style dashboard with a custom RustLite interfa
 
 - Custom RustLite visual identity and launcher icon.
 - Working Home, Apps, Settings, Appearance, About and module-detail navigation.
-- Nine appearance presets: Classic Frosted, Smoked Dark, Aurora Glass, Crystal Clear, Layered Liquid, Bento Minimal, Neo-Brutalist, Tactile Soft 3D and Editorial Minimal.
-- Theme catalog, palette tokens and app catalog owned by the Rust core and exposed through JNI.
-- Persistent appearance and performance preferences.
+- Nine distinct visual-language presets: each has its own typography, card treatment, layout rhythm, icon language and motion profile authored in Rust.
+- Compact floating Home / Apps / Settings navigation with theme-aware surfaces and animated selection.
+- Nine individually designed adaptive launcher icons, selectable independently from the active interface theme.
+- Theme catalog, palette and visual-language tokens, and app catalog owned by the Rust core and exposed through JNI.
+- Normalized newline handling for native theme and module catalogs, with regression coverage for newline-delimited records.
+- Persistent appearance, performance, motion and launcher-icon preferences.
 - Edge-to-edge layout with safe drawing insets and display-cutout handling.
 - Low-memory fallback that avoids expensive blur and reduces decorative effects.
 - ARMv7, ARM64 and x86_64 native build targets.
 - Android API 24 minimum, API 37 compile SDK and API 36 target SDK.
 
-The glass presets use restrained translucent layers rather than live backdrop blur. This keeps the visual language available without making a blur pipeline mandatory on low-memory devices.
+The glass presets use restrained translucent layers rather than live backdrop blur. This keeps the visual language available without making a blur pipeline mandatory on low-memory devices. Every preset also changes more than palette and corner radius: the Rust theme contract controls typography, surfaces, layout, icon drawing and transition behavior.
+
+The six module entries remain previews in the v0.2 suite shell; they are not yet standalone, feature-complete products. See [the standalone application strategy](docs/standalone-apps.md) for the planned separation.
 
 ## Architecture
 
