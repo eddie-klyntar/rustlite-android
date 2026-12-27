@@ -13,7 +13,12 @@ internal data class RustTheme(
     val muted: Color,
     val border: Color,
     val mode: String,
-    val radius: Int
+    val radius: Int,
+    val fontStyle: String,
+    val cardStyle: String,
+    val layoutStyle: String,
+    val iconStyle: String,
+    val motionStyle: String
 )
 
 internal data class ThemeInfo(val id: String, val name: String, val description: String)
@@ -50,13 +55,14 @@ internal object RustBridge {
     fun theme(id: String): RustTheme {
         val raw = if (loaded) runCatching { nativeThemeTokens(id) }.getOrNull() else null
         val p = raw?.split("|")
-        if (p == null || p.size < 11) return fallbackTheme
+        if (p == null || p.size < 16) return fallbackTheme
         return RustTheme(
             p[0], p[1],
             color(p[2], 0xFF0A0B11), color(p[3], 0xFF171923),
             color(p[4], 0xFF222431), color(p[5], 0xFFAF76FF),
             color(p[6], 0xFFF7F5FC), color(p[7], 0xFFA3A2B3),
-            color(p[8], 0xFF333344), p[9], p[10].toIntOrNull() ?: 20
+            color(p[8], 0xFF333344), p[9], p[10].toIntOrNull() ?: 20,
+            p[11], p[12], p[13], p[14], p[15]
         )
     }
 
@@ -92,7 +98,8 @@ internal object RustBridge {
         "smoked-dark", "Smoked Dark Glass",
         Color(0xFF0A0B11), Color(0xFF171923), Color(0xFF222431),
         Color(0xFFAF76FF), Color(0xFFF7F5FC), Color(0xFFA3A2B3),
-        Color(0xFF333344), "smoked", 20
+        Color(0xFF333344), "smoked", 20,
+        "industrial-sans", "smoked-surface", "compact", "monoline", "crisp-fade"
     )
 
     private val fallbackThemes = listOf(
