@@ -263,7 +263,7 @@ private fun AppHeader(
                             else -> "RustLite"
                         },
                         color = palette.text,
-                        fontSize = 18.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
@@ -355,16 +355,16 @@ private fun HomeScreen(
             Text(
                 "Keep the useful.\nLose the weight.",
                 color = palette.text,
-                fontSize = 32.sp,
-                lineHeight = 36.sp,
+                fontSize = 29.sp,
+                lineHeight = 33.sp,
                 fontWeight = FontWeight.ExtraBold,
                 fontFamily = if (palette.mode == "editorial") FontFamily.Serif else FontFamily.SansSerif
             )
             Text(
                 "A suite of focused, offline-friendly Android apps designed to feel at home on old and new hardware.",
                 color = palette.muted,
-                fontSize = 13.sp,
-                lineHeight = 19.sp
+                fontSize = 12.sp,
+                lineHeight = 18.sp
             )
         }
 
@@ -535,7 +535,7 @@ private fun ModuleCard(
                     .padding(start = 11.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
-                Text(module.name, color = palette.text, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                Text(module.name, color = palette.text, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 Text(module.tagline, color = palette.muted, fontSize = 10.sp, lineHeight = 13.sp, maxLines = 2)
             }
             GlyphIcon("chevron", palette.muted, Modifier.size(16.dp))
@@ -936,22 +936,47 @@ private fun BottomNavigation(
     palette: RustTheme,
     onNavigate: (AppRoute) -> Unit
 ) {
-    Row(
+    val shape = CircleShape
+    val isEditorial = palette.mode == "editorial"
+    val isBrutal = palette.mode == "brutal"
+    val navFill = when (palette.mode) {
+        "bento" -> palette.surface
+        "brutal" -> palette.raised
+        "soft3d" -> palette.surface
+        else -> palette.surface.copy(alpha = 0.96f)
+    }
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(65.dp)
-            .padding(horizontal = 14.dp, vertical = 5.dp),
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .height(72.dp)
+            .padding(horizontal = 18.dp, vertical = 7.dp),
+        contentAlignment = Alignment.Center
     ) {
-        NavItem("home", "Home", route == AppRoute.Home, palette, Modifier.weight(1f)) {
-            onNavigate(AppRoute.Home)
-        }
-        NavItem("apps", "Apps", route == AppRoute.Apps, palette, Modifier.weight(1f)) {
-            onNavigate(AppRoute.Apps)
-        }
-        NavItem("settings", "Settings", route == AppRoute.Settings, palette, Modifier.weight(1f)) {
-            onNavigate(AppRoute.Settings)
+        Row(
+            modifier = Modifier
+                .width(258.dp)
+                .height(54.dp)
+                .shadow(if (palette.mode in listOf("soft3d", "layered", "frosted") ) 8.dp else 3.dp, shape)
+                .clip(shape)
+                .background(navFill)
+                .border(
+                    if (isBrutal) 2.dp else 1.dp,
+                    if (isBrutal) palette.text else palette.border.copy(alpha = 0.9f),
+                    shape
+                )
+                .padding(horizontal = 7.dp, vertical = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            NavItem("home", "Home", route == AppRoute.Home, palette, Modifier.weight(1f), isEditorial) {
+                onNavigate(AppRoute.Home)
+            }
+            NavItem("apps", "Apps", route == AppRoute.Apps, palette, Modifier.weight(1f), isEditorial) {
+                onNavigate(AppRoute.Apps)
+            }
+            NavItem("settings", "Settings", route == AppRoute.Settings, palette, Modifier.weight(1f), isEditorial) {
+                onNavigate(AppRoute.Settings)
+            }
         }
     }
 }
@@ -963,22 +988,23 @@ private fun NavItem(
     selected: Boolean,
     palette: RustTheme,
     modifier: Modifier,
+    editorial: Boolean = false,
     onClick: () -> Unit
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(13.dp))
-            .background(if (selected) palette.accent.copy(alpha = 0.13f) else Color.Transparent)
+            .clip(CircleShape)
+            .background(if (selected) palette.accent.copy(alpha = if (editorial) 0.18f else 0.16f) else Color.Transparent)
             .clickable(onClick = onClick)
-            .padding(vertical = 7.dp),
+            .padding(vertical = 5.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(3.dp)
+        verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        GlyphIcon(icon, if (selected) palette.accent else palette.muted, Modifier.size(18.dp))
+        GlyphIcon(icon, if (selected) palette.accent else palette.muted, Modifier.size(17.dp))
         Text(
             label,
             color = if (selected) palette.accent else palette.muted,
-            fontSize = 9.sp,
+            fontSize = 8.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
         )
     }
