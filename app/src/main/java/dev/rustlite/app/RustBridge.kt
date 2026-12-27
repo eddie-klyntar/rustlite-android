@@ -38,7 +38,7 @@ internal object RustBridge {
     fun themes(): List<ThemeInfo> {
         if (!loaded) return fallbackThemes
         return runCatching {
-            nativeThemeCatalog().lineSequence()
+            nativeThemeCatalog().replace("\\\\n", "\\n").lineSequence()
                 .filter { it.isNotBlank() }
                 .mapNotNull { line ->
                     val p = line.split("|")
@@ -63,7 +63,7 @@ internal object RustBridge {
     fun modules(): List<AppModule> {
         if (!loaded) return fallbackModules
         return runCatching {
-            nativeModuleCatalog().lineSequence()
+            nativeModuleCatalog().replace("\\\\n", "\\n").lineSequence()
                 .filter { it.isNotBlank() }
                 .mapNotNull { line ->
                     val p = line.split("|")
