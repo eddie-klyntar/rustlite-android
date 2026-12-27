@@ -16,6 +16,11 @@ struct Theme {
     border: &'static str,
     mode: &'static str,
     radius: u8,
+    font_style: &'static str,
+    card_style: &'static str,
+    layout_style: &'static str,
+    icon_style: &'static str,
+    motion_style: &'static str,
 }
 
 const THEMES: [Theme; 9] = [
@@ -32,6 +37,11 @@ const THEMES: [Theme; 9] = [
         border: "665A83",
         mode: "frosted",
         radius: 22,
+        font_style: "geometric-sans",
+        card_style: "frosted-panel",
+        layout_style: "spacious",
+        icon_style: "rounded-outline",
+        motion_style: "soft-float",
     },
     Theme {
         id: "smoked-dark",
@@ -46,6 +56,11 @@ const THEMES: [Theme; 9] = [
         border: "333344",
         mode: "smoked",
         radius: 20,
+        font_style: "industrial-sans",
+        card_style: "smoked-surface",
+        layout_style: "compact",
+        icon_style: "monoline",
+        motion_style: "crisp-fade",
     },
     Theme {
         id: "aurora-glass",
@@ -60,6 +75,11 @@ const THEMES: [Theme; 9] = [
         border: "527A94",
         mode: "aurora",
         radius: 24,
+        font_style: "rounded-sans",
+        card_style: "aurora-gradient",
+        layout_style: "layered",
+        icon_style: "gradient-line",
+        motion_style: "aurora-flow",
     },
     Theme {
         id: "crystal-clear",
@@ -74,6 +94,11 @@ const THEMES: [Theme; 9] = [
         border: "7186AB",
         mode: "crystal",
         radius: 18,
+        font_style: "humanist-sans",
+        card_style: "crystal-surface",
+        layout_style: "precise",
+        icon_style: "precision-outline",
+        motion_style: "crossfade",
     },
     Theme {
         id: "layered-liquid",
@@ -88,6 +113,11 @@ const THEMES: [Theme; 9] = [
         border: "795FA7",
         mode: "layered",
         radius: 26,
+        font_style: "geometric-sans",
+        card_style: "stacked-surface",
+        layout_style: "depth",
+        icon_style: "layered-solid",
+        motion_style: "parallax-lite",
     },
     Theme {
         id: "bento-minimal",
@@ -116,6 +146,11 @@ const THEMES: [Theme; 9] = [
         border: "16131B",
         mode: "brutal",
         radius: 8,
+        font_style: "grotesk",
+        card_style: "hard-block",
+        layout_style: "grid",
+        icon_style: "bold-cutout",
+        motion_style: "snap",
     },
     Theme {
         id: "tactile-soft-3d",
@@ -130,6 +165,11 @@ const THEMES: [Theme; 9] = [
         border: "D5D6E4",
         mode: "soft3d",
         radius: 26,
+        font_style: "rounded-sans",
+        card_style: "tactile-raised",
+        layout_style: "tactile",
+        icon_style: "soft-relief",
+        motion_style: "spring-soft",
     },
     Theme {
         id: "editorial-minimal",
@@ -144,6 +184,11 @@ const THEMES: [Theme; 9] = [
         border: "D8CFC4",
         mode: "editorial",
         radius: 12,
+        font_style: "editorial-serif",
+        card_style: "editorial-paper",
+        layout_style: "editorial",
+        icon_style: "editorial-ink",
+        motion_style: "dissolve",
     },
 ];
 
@@ -202,7 +247,7 @@ pub extern "system" fn Java_dev_rustlite_app_RustBridge_nativeThemeTokens(
         .unwrap_or_default();
     let theme = theme_by_id(&id);
     let tokens = format!(
-        "{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}",
+        "{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}",
         theme.id,
         theme.name,
         theme.background,
@@ -213,7 +258,12 @@ pub extern "system" fn Java_dev_rustlite_app_RustBridge_nativeThemeTokens(
         theme.muted,
         theme.border,
         theme.mode,
-        theme.radius
+        theme.radius,
+        theme.font_style,
+        theme.card_style,
+        theme.layout_style,
+        theme.icon_style,
+        theme.motion_style
     );
     make_java_string(&mut env, &tokens)
 }
@@ -280,6 +330,25 @@ mod tests {
             assert!(!MODULES[index + 1..]
                 .iter()
                 .any(|other| other.split('|').next() == Some(id)));
+        }
+    }
+
+
+    #[test]
+    fn all_nine_themes_have_distinct_visual_language_tokens() {
+        assert_eq!(THEMES.len(), 9);
+        for (index, theme) in THEMES.iter().enumerate() {
+            assert!(!theme.font_style.is_empty());
+            assert!(!theme.card_style.is_empty());
+            assert!(!theme.layout_style.is_empty());
+            assert!(!theme.icon_style.is_empty());
+            assert!(!theme.motion_style.is_empty());
+            assert!(!THEMES[index + 1..].iter().any(|other| {
+                other.card_style == theme.card_style
+                    || other.layout_style == theme.layout_style
+                    || other.icon_style == theme.icon_style
+                    || other.motion_style == theme.motion_style
+            }));
         }
     }
 
