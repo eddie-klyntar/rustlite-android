@@ -156,7 +156,7 @@ fn current_icon_id() -> i32 {
         .ok()
         .and_then(|kv| kv.get::<i32>(ICON_KEY))
         .or_else(|| {
-            storage::app_paths().ok().and_then(|paths| {
+            storage::app_paths().and_then(|paths| {
                 std::fs::read_to_string(PathBuf::from(paths.data_dir()).join("icon-selection"))
                     .ok()
                     .and_then(|value| value.trim().parse::<i32>().ok())
@@ -171,7 +171,7 @@ fn store_icon_id(id: i32) {
     if let Ok(kv) = storage::kv() {
         let _ = kv.set(ICON_KEY, &id);
     }
-    if let Ok(paths) = storage::app_paths() {
+    if let Some(paths) = storage::app_paths() {
         let data_dir = PathBuf::from(paths.data_dir());
         let _ = std::fs::create_dir_all(&data_dir);
         // MainActivity watches this small file and switches the enabled launcher alias.
