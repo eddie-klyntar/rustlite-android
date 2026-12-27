@@ -743,7 +743,7 @@ pub fn theme_current_card(name: Str,
 }
 
 #[rn::component]
-pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: bool,
+pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: bool, action: Handler,
     is_frost: bool,
     is_smoked: bool,
     is_aurora: bool,
@@ -764,7 +764,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
             ].gap(10.0).padding(15.0).background(theme::FROST_SURFACE).corner_radius(22.0).border(1.0, theme::FROST_BORDER)
-        )
+        ).on_press(action)
     } else if is_smoked {
         pressable(
             vstack![
@@ -775,7 +775,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
             ].gap(10.0).padding(15.0).background(theme::SMOKED_SURFACE).corner_radius(24.0).border(1.0, theme::SMOKED_BORDER)
-        )
+        ).on_press(action)
     } else if is_aurora {
         pressable(
             vstack![
@@ -786,7 +786,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
             ].gap(10.0).padding(15.0).background(theme::AURORA_SURFACE).corner_radius(24.0).border(1.0, theme::AURORA_BORDER)
-        )
+        ).on_press(action)
     } else if is_crystal {
         pressable(
             vstack![
@@ -797,7 +797,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
             ].gap(10.0).padding(15.0).background(theme::CRYSTAL_SURFACE).corner_radius(26.0).border(1.0, theme::CRYSTAL_BORDER)
-        )
+        ).on_press(action)
     } else if is_liquid {
         pressable(
             vstack![
@@ -808,7 +808,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
             ].gap(10.0).padding(15.0).background(theme::LIQUID_SURFACE).corner_radius(28.0).border(1.0, theme::LIQUID_BORDER)
-        )
+        ).on_press(action)
     } else if is_bento {
         pressable(
             vstack![
@@ -819,7 +819,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
             ].gap(10.0).padding(15.0).background(theme::BENTO_SURFACE).corner_radius(18.0).border(1.0, theme::BENTO_BORDER)
-        )
+        ).on_press(action)
     } else if is_brutal {
         pressable(
             vstack![
@@ -830,7 +830,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
             ].gap(10.0).padding(15.0).background(theme::BRUTAL_SURFACE).corner_radius(6.0).border(2.0, theme::BRUTAL_BORDER)
-        )
+        ).on_press(action)
     } else if is_tactile {
         pressable(
             vstack![
@@ -841,7 +841,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
             ].gap(10.0).padding(15.0).background(theme::TACTILE_SURFACE).corner_radius(24.0).border(1.0, theme::TACTILE_BORDER)
-        )
+        ).on_press(action)
     } else if is_editorial {
         pressable(
             vstack![
@@ -863,7 +863,7 @@ pub fn theme_style_choice(group: Str, name: Str, description: Str, selected: boo
                 theme_text(description, true, is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
                 theme_preview(is_frost, is_smoked, is_aurora, is_crystal, is_liquid, is_bento, is_brutal, is_tactile, is_editorial),
             ].gap(10.0).padding(15.0).background(theme::BENTO_SURFACE).corner_radius(18.0).border(1.0, theme::BENTO_BORDER)
-        )
+        ).on_press(action)
     }
 }
 
@@ -1139,10 +1139,10 @@ pub fn detail_content(vm: &ModuleDetailVm, ui: &Ui<ModuleEvent>) -> View {
 pub fn settings_content(vm: &SettingsVm, ui: &Ui<SettingsEvent>) -> View {
     list(&vm.styles, |style| {
         theme_style_choice(&style.group, &style.name, &style.description, style.selected,
+            ui.send(SettingsEvent::ChooseStyle(style.id)),
             style.is_classic_frost, style.is_smoked_glass, style.is_aurora_glass, style.is_crystal_glass,
             style.is_layered_liquid, style.is_bento_minimal, style.is_neo_brutalist,
             style.is_tactile_soft_3d, style.is_editorial_minimal)
-            .on_press(ui.send(SettingsEvent::ChooseStyle(style.id)))
     })
     .content_padding(18.0)
     .separator(vstack![].height(10.0))
