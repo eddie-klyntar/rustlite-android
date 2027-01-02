@@ -18,6 +18,37 @@
 
 ---
 
+## Lightweight architecture
+
+RustLite explores a split where the Rust core owns reusable product data and decisions, while Android provides lifecycle and platform integration and Compose supplies the current drawing/input host.
+
+```mermaid
+flowchart TD
+ A[Android host and lifecycle] --> B[Compose drawing and input]
+ B --> C[JNICALL bridge]
+ C --> D[Rust core]
+ D --> E[Theme and palette registry]
+ D --> F[Module catalogue]
+ D --> G[Device-profile decisions]
+ H[Saved preferences] --> A
+```
+
+### v0.2 foundation snapshot
+
+| Area | Current foundation |
+|---|---|
+| Visual languages | Nine authored presets |
+| Navigation | Home, Apps, Settings, Appearance, About and module detail |
+| Launcher identity | Nine selectable launcher icons |
+| Device adaptation | Low-memory fallback and adaptive profiles |
+| Native targets | ARMv7, ARM64 and x86_64 |
+| Minimum Android | API 24 |
+
+### Honest maturity boundary
+
+The six module entries are previews in the suite shell, not six completed standalone applications. The current milestone is an interface and architecture foundation; standalone product work is tracked separately in the linked strategy document.
+
+
 Modern Android software that respects limited hardware without compromising on design or useful features.
 
 **Project principle: Remove waste, not features.**
