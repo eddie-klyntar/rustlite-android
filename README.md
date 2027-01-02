@@ -16,6 +16,9 @@
   <img alt="Monthly commit activity" src="https://img.shields.io/github/commit-activity/m/eddie-klyntar/rustlite-android?style=flat-square" />
 </div>
 
+<p align="center"><img src="branding/project-map.svg" alt="RUSTLITE ANDROID project profile infographic" width="100%" /></p>
+
+
 ---
 
 ## Lightweight architecture
