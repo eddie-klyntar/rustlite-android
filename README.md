@@ -1,4 +1,20 @@
-# RustLite Android
+<div align="center">
+  <h1>RustLite Android</h1>
+  <p><strong>A Rust-backed Android interface foundation exploring lightweight, adaptive software for constrained hardware.</strong></p>
+  <p>
+    <img alt="Platform: Android" src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
+    <img alt="Stack: Rust" src="https://img.shields.io/badge/Stack-Rust-000000?style=for-the-badge&logo=rust&logoColor=white" />
+    <img alt="Stack: Jetpack Compose" src="https://img.shields.io/badge/Stack-Jetpack%20Compose-4285F4?style=for-the-badge" />
+    <img alt="Status: v0.2 foundation" src="https://img.shields.io/badge/Status-v0.2%20foundation-8957E5?style=for-the-badge" />
+  </p>
+  <p>
+    <img alt="GitHub stars" src="https://img.shields.io/github/stars/eddie-klyntar/rustlite-android?style=flat-square" />
+    <img alt="Open issues" src="https://img.shields.io/github/issues/eddie-klyntar/rustlite-android?style=flat-square" />
+    <img alt="Last commit" src="https://img.shields.io/github/last-commit/eddie-klyntar/rustlite-android?style=flat-square" />
+  </p>
+</div>
+
+---
 
 Modern Android software that respects limited hardware without compromising on design or useful features.
 
