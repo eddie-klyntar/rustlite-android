@@ -1,6 +1,8 @@
 <p align="center"><img src="branding/hero.svg" alt="RustLite Android custom hero banner" width="100%" /></p>
 
 <div align="center">
+  <h1><img src="branding/logo.svg" width="48" height="48" alt="" /> RustLite Android</h1>
+  <p><strong>A Rust-backed Android interface foundation exploring lightweight, adaptive software for constrained hardware.</strong></p>
   <img alt="Platform: Android" src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
   <img alt="Stack: Rust" src="https://img.shields.io/badge/Stack-Rust-000000?style=for-the-badge&logo=rust&logoColor=white" />
   <img alt="Stack: Jetpack Compose" src="https://img.shields.io/badge/Stack-Jetpack%20Compose-4285F4?style=for-the-badge" />
