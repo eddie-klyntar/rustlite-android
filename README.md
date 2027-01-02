@@ -1,17 +1,17 @@
+<p align="center"><img src="branding/hero.svg" alt="RustLite Android custom hero banner" width="100%" /></p>
+
 <div align="center">
-  <h1>RustLite Android</h1>
-  <p><strong>A Rust-backed Android interface foundation exploring lightweight, adaptive software for constrained hardware.</strong></p>
-  <p>
-    <img alt="Platform: Android" src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
-    <img alt="Stack: Rust" src="https://img.shields.io/badge/Stack-Rust-000000?style=for-the-badge&logo=rust&logoColor=white" />
-    <img alt="Stack: Jetpack Compose" src="https://img.shields.io/badge/Stack-Jetpack%20Compose-4285F4?style=for-the-badge" />
-    <img alt="Status: v0.2 foundation" src="https://img.shields.io/badge/Status-v0.2%20foundation-8957E5?style=for-the-badge" />
-  </p>
-  <p>
-    <img alt="GitHub stars" src="https://img.shields.io/github/stars/eddie-klyntar/rustlite-android?style=flat-square" />
-    <img alt="Open issues" src="https://img.shields.io/github/issues/eddie-klyntar/rustlite-android?style=flat-square" />
-    <img alt="Last commit" src="https://img.shields.io/github/last-commit/eddie-klyntar/rustlite-android?style=flat-square" />
-  </p>
+  <img alt="Platform: Android" src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
+  <img alt="Stack: Rust" src="https://img.shields.io/badge/Stack-Rust-000000?style=for-the-badge&logo=rust&logoColor=white" />
+  <img alt="Stack: Jetpack Compose" src="https://img.shields.io/badge/Stack-Jetpack%20Compose-4285F4?style=for-the-badge" />
+  <img alt="Status: v0.2 foundation" src="https://img.shields.io/badge/Status-v0.2%20foundation-8957E5?style=for-the-badge" />
+  <img alt="GitHub stars" src="https://img.shields.io/github/stars/eddie-klyntar/rustlite-android?style=flat-square" />
+  <img alt="Open issues" src="https://img.shields.io/github/issues/eddie-klyntar/rustlite-android?style=flat-square" />
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/eddie-klyntar/rustlite-android?style=flat-square" />
+  <img alt="GitHub forks" src="https://img.shields.io/github/forks/eddie-klyntar/rustlite-android?style=flat-square" />
+  <img alt="GitHub watchers" src="https://img.shields.io/github/watchers/eddie-klyntar/rustlite-android?style=flat-square" />
+  <img alt="Top language" src="https://img.shields.io/github/languages/top/eddie-klyntar/rustlite-android?style=flat-square" />
+  <img alt="Monthly commit activity" src="https://img.shields.io/github/commit-activity/m/eddie-klyntar/rustlite-android?style=flat-square" />
 </div>
 
 ---
